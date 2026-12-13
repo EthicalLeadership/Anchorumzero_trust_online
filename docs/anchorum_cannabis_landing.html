@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCHORUM — Cannabis Compliance Intelligence</title>
+    <meta name="description" content="Zero-Trust document extraction for cannabis dispensaries, growers, and distributors. License renewals, seed-to-sale manifests, tax reconciliation, employee screening. Deterministic audit trail.">
+    <link rel="canonical" href="https://Anchorumzero-trust.com/services/cannabis/">
+    <link rel="alternate" hreflang="fr-ca" href="https://Anchorumzero-trust.com/services/cannabis/?lang=fr">
+    <link rel="alternate" hreflang="en-ca" href="https://Anchorumzero-trust.com/services/cannabis/?lang=en">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f0f16' stroke='%231e1e2a' stroke-width='1'/%3E%3Cpath d='M32,6 L54,19 L54,45 L32,58 L10,45 L10,19 Z' fill='none' stroke='%2300d4aa' stroke-width='1' opacity='0.4'/%3E%3Cg transform='translate(32,34)' fill='%23e8e8f0'%3E%3Ccircle cx='0' cy='-18' r='5'/%3E%3Cpath d='M-4,-13 L-8,8 L-12,20 L0,22 L12,20 L8,8 L4,-13Z'/%3E%3Cpath d='M4,-10 L10,-22' stroke='%23e8e8f0' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M-4,-10 L-8,2' stroke='%23e8e8f0' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(42,12)'%3E%3Cline x1='-8' y1='0' x2='8' y2='0' stroke='%2300d4aa' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%2300d4aa'/%3E%3Cline x1='0' y1='0' x2='0' y2='-6' stroke='%2300d4aa' stroke-width='1.5'/%3E%3Cellipse cx='-8' cy='4' rx='5' ry='2' fill='%2300d4aa' opacity='0.9'/%3E%3Cellipse cx='8' cy='4' rx='5' ry='2' fill='%2300d4aa' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-primary: #07070b;
+            --bg-secondary: #0f0f16;
+            --bg-elevated: #181822;
+            --bg-card: #111118;
+            --border-subtle: #1e1e2a;
+            --border-accent: #2a2a3c;
+            --text-primary: #f0f0f5;
+            --text-secondary: #9898ac;
+            --text-muted: #5a5a70;
+            --accent-cyan: #00d4aa;
+            --accent-cyan-glow: rgba(0,212,170,0.12);
+            --accent-cyan-bright: rgba(0,212,170,0.25);
+            --accent-amber: #f0a000;
+            --accent-amber-glow: rgba(240,160,0,0.12);
+            --accent-green: #40c080;
+            --font-mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --radius: 10px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .fr { display: none; }
+        body[data-lang="fr"] .en { display: none; }
+        body[data-lang="fr"] .fr { display: block; }
+        body[data-lang="fr"] .fr-inline { display: inline; }
+        body[data-lang="fr"] .en-inline { display: none; }
+        .en-inline { display: inline; }
+        .fr-inline { display: none; }
+
+        /* Nav */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(7,7,11,0.88);
+            backdrop-filter: blur(16px) saturate(1.2);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px; padding: 0 24px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 18px; letter-spacing: -0.02em;
+            color: var(--text-primary); text-decoration: none;
+        }
+        .logo-icon { width: 28px; height: 28px; color: var(--accent-cyan); }
+        .logo span { opacity: 0.5; font-weight: 500; font-size: 13px; margin-left: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: color 0.2s; position: relative;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--accent-cyan); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .lang-toggle {
+            display: flex; gap: 3px; background: var(--bg-elevated);
+            padding: 3px; border-radius: 6px; border: 1px solid var(--border-subtle); margin-left: 16px;
+        }
+        .lang-toggle button {
+            background: transparent; border: none; color: var(--text-muted);
+            font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 4px;
+            cursor: pointer; transition: all 0.2s; font-family: var(--font-sans);
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .lang-toggle button.active {
+            background: var(--bg-card); color: var(--text-primary);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-primary); cursor: pointer; }
+
+        /* Hero */
+        .hero {
+            min-height: 85vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 120px 24px 80px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,212,170,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(64,192,128,0.06) 0%, transparent 40%);
+            animation: pulse 12s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 0.3; } }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-cyan-glow); border: 1px solid rgba(0,212,170,0.25);
+            color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+            padding: 6px 16px; border-radius: 100px; margin-bottom: 28px; letter-spacing: 0.04em;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; background: var(--accent-cyan); border-radius: 50%; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero h1 { font-size: clamp(36px, 6vw, 58px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px; }
+        .hero h1 .gradient { background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-green) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: clamp(16px, 2.2vw, 20px); color: var(--text-secondary); max-width: 620px; margin: 0 auto 36px; line-height: 1.6; }
+        .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; cursor: pointer; border: none; font-family: var(--font-sans);
+        }
+        .btn-primary { background: var(--accent-cyan); color: var(--bg-primary); box-shadow: 0 4px 20px rgba(0,212,170,0.25); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,170,0.35); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border-accent); }
+        .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* Trust Bar */
+        .trust-bar { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 20px 24px; }
+        .trust-bar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+        .trust-bar-inner span { display: flex; align-items: center; gap: 8px; }
+        .trust-bar-inner .check { color: var(--accent-cyan); font-weight: 700; }
+
+        /* Section */
+        .section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-label { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; }
+        .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+        .section-subtitle { color: var(--text-secondary); font-size: 17px; max-width: 600px; margin: 0 auto; }
+
+        /* Problem Grid */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius); padding: 28px; transition: all 0.3s;
+        }
+        .card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
+        .card-icon { width: 40px; height: 40px; color: var(--accent-cyan); margin-bottom: 16px; }
+        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* Service Modules */
+        .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .module-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius); padding: 28px; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .module-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--accent-cyan); opacity: 0; transition: opacity 0.3s;
+        }
+        .module-card:hover { border-color: var(--border-accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .module-card:hover::before { opacity: 1; }
+        .module-id {
+            font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+            color: var(--accent-cyan); background: var(--accent-cyan-glow);
+            padding: 4px 10px; border-radius: 4px; display: inline-block; margin-bottom: 16px;
+            letter-spacing: 0.04em;
+        }
+        .module-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+        .module-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+        /* Discretion Banner */
+        .discretion-banner {
+            background: linear-gradient(135deg, rgba(0,212,170,0.05) 0%, rgba(240,160,0,0.03) 100%);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .discretion-banner::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+        }
+        .discretion-banner h3 {
+            font-size: 24px; font-weight: 800; margin-bottom: 12px;
+        }
+        .discretion-banner p {
+            color: var(--text-secondary); font-size: 16px; max-width: 600px; margin: 0 auto 24px;
+        }
+        .discretion-points {
+            display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+            font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);
+        }
+        .discretion-points span {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .discretion-points .icon { color: var(--accent-cyan); font-weight: 700; }
+
+        /* Intake Form */
+        .form-section { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 100px 24px; }
+        .form-container { max-width: 600px; margin: 0 auto; }
+        .form-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius); padding: 48px;
+            position: relative; overflow: hidden;
+        }
+        .form-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+        }
+        .form-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .form-subtitle { color: var(--text-secondary); font-size: 14px; margin-bottom: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; font-size: 13px; font-weight: 600;
+            color: var(--text-secondary); margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+            border-radius: 8px; padding: 12px 16px; color: var(--text-primary);
+            font-family: var(--font-sans); font-size: 15px;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none; border-color: var(--accent-cyan);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: var(--text-muted); }
+        .form-group select { cursor: pointer; appearance: none; }
+        .form-group select option { background: var(--bg-elevated); color: var(--text-primary); }
+        .file-drop {
+            border: 2px dashed var(--border-accent); border-radius: 8px;
+            padding: 32px; text-align: center; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .file-drop:hover { border-color: var(--accent-cyan); background: var(--accent-cyan-glow); }
+        .file-drop .file-icon { color: var(--accent-cyan); margin-bottom: 8px; }
+        .file-drop p { font-size: 14px; color: var(--text-secondary); }
+        .file-drop .file-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .form-submit {
+            width: 100%; margin-top: 8px;
+        }
+        .form-note {
+            margin-top: 16px; font-size: 12px; color: var(--text-muted);
+            text-align: center; font-family: var(--font-mono);
+        }
+
+        /* Pricing */
+        .pricing-section { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+        .pricing-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 48px; text-align: center; max-width: 500px; margin: 0 auto; position: relative; overflow: hidden; }
+        .pricing-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green)); }
+        .price { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 16px 0; }
+        .price span { font-size: 18px; color: var(--text-muted); font-weight: 500; }
+        .price-note { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+
+        /* Footer */
+        .footer { background: var(--bg-primary); border-top: 1px solid var(--border-subtle); padding: 60px 24px 40px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .footer-brand svg { width: 20px; height: 20px; color: var(--accent-cyan); }
+        .footer-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-width: 280px; }
+        .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 16px; }
+        .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 14px; padding: 4px 0; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--accent-cyan); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); flex-wrap: wrap; gap: 12px; }
+
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        @media (max-width: 600px) {
+            .footer-inner { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+            .discretion-points { flex-direction: column; gap: 16px; }
+            .form-card { padding: 28px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body data-lang="en">
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+                ANCHORUM <span>ZERO-TRUST</span>
+            </a>
+            <div class="nav-links">
+                <a href="/services/cannabis/" style="color:var(--accent-cyan);">
+                    <span class="en-inline">Cannabis</span><span class="fr-inline">Cannabis</span>
+                </a>
+                <a href="/services/immobilier/">
+                    <span class="en-inline">Real Estate</span><span class="fr-inline">Immobilier</span>
+                </a>
+                <a href="/services/medical/">
+                    <span class="en-inline">Medical</span><span class="fr-inline">Médical</span>
+                </a>
+                <a href="/">
+                    <span class="en-inline">All Verticals</span><span class="fr-inline">Tous Verticaux</span>
+                </a>
+                <div class="lang-toggle">
+                    <button class="active" onclick="setLang('en')">EN</button>
+                    <button onclick="setLang('fr')">FR</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                <span class="en-inline">TIER 1 VERTICAL • WU-CANN • MAXIMUM DISCRETION</span>
+                <span class="fr-inline">VERTICAL TIER 1 • WU-CANN • DISCRÉTION MAXIMALE</span>
+            </div>
+            <h1>
+                <span class="en-inline">Compliance Intelligence for <span class="gradient">Cannabis Operators</span></span>
+                <span class="fr-inline">Intelligence de Conformité pour <span class="gradient">Opérateurs Cannabis</span></span>
+            </h1>
+            <p>
+                <span class="en-inline">License renewals, seed-to-sale manifests, tax reconciliation, and employee screening — extracted, anchored, and audit-ready. Your competitors will never know you're using ANCHORUM.</span>
+                <span class="fr-inline">Renouvellements de licence, manifests seed-to-sale, reconciliation fiscale et verification d'antecedents employes — extraits, ancres et prets pour audit. Vos concurrents ne sauront jamais que vous utilisez ANCHORUM.</span>
+            </p>
+            <div class="hero-cta">
+                <a href="#intake" class="btn btn-primary">
+                    <span class="en-inline">Drop Your Dossier</span>
+                    <span class="fr-inline">Déposer Votre Dossier</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#modules" class="btn btn-secondary">
+                    <span class="en-inline">See Services</span>
+                    <span class="fr-inline">Voir Services</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <span><span class="check">✓</span> <span class="en-inline">Health Canada Compliant</span><span class="fr-inline">Conforme Santé Canada</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">SQDC Documentation Ready</span><span class="fr-inline">Documentation SQDC Prête</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Seed-to-Sale Traceability</span><span class="fr-inline">Traçabilité Seed-to-Sale</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Deterministic Audit Trail</span><span class="fr-inline">Piste d'Audit Déterministe</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Zero-Competitor Disclosure</span><span class="fr-inline">Zéro Divulgation Concurrent</span></span>
+        </div>
+    </div>
+
+    <!-- Problem Grid -->
+    <section class="section" id="problems">
+        <div class="section-header">
+            <div class="section-label">
+                <span class="en-inline">The Compliance Trap</span>
+                <span class="fr-inline">Le Piège de Conformité</span>
+            </div>
+            <h2 class="section-title">
+                <span class="en-inline">Four Pain Points That Kill Cannabis Margins</span>
+                <span class="fr-inline">Quatre Points de Douleur Qui Tuent les Marges Cannabis</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="en-inline">One missed deadline. One incomplete manifest. One unscreened employee. Each is a license suspension waiting to happen.</span>
+                <span class="fr-inline">Un delai manque. Un manifest incomplet. Un employe non verifie. Chacun est une suspension de licence en attente.</span>
+            </p>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <div class="card-title">
+                    <span class="en-inline">License Renewal Chaos</span>
+                    <span class="fr-inline">Chaos de Renouvellement</span>
+                </div>
+                <div class="card-desc">
+                    <span class="en-inline">Provincial and federal licenses expire on different cycles. Missing one document in a renewal pack = 90-day operational freeze.</span>
+                    <span class="fr-inline">Les licences provinciales et federales expirent sur des cycles differents. Un document manquant dans un paquet de renouvellement = gel operationnel de 90 jours.</span>
+                </div>
+            </div>
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <div class="card-title">
+                    <span class="en-inline">Seed-to-Sale Gaps</span>
+                    <span class="fr-inline">Lacunes Seed-to-Sale</span>
+                </div>
+                <div class="card-desc">
+                    <span class="en-inline">Inventory manifests, batch records, and chain-of-custody docs must align perfectly. One mismatch triggers a full regulatory recall.</span>
+                    <span class="fr-inline">Les manifests d'inventaire, registres de lots et documents de chaine de garde doivent s'aligner parfaitement. Un desaccord declenche un rappel reglementaire complet.</span>
+                </div>
+            </div>
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+                <div class="card-title">
+                    <span class="en-inline">Tax Reconciliation Hell</span>
+                    <span class="fr-inline">Enfer de Réconciliation Fiscale</span>
+                </div>
+                <div class="card-desc">
+                    <span class="en-inline">Excise stamps, provincial sales tax, federal GST, and municipal levies. Four jurisdictions, four filing rhythms, one mistake = audit.</span>
+                    <span class="fr-inline">Timbres d'accise, taxe de vente provinciale, TPS federale, prelevements municipaux. Quatre juridictions, quatre rythmes de depot, une erreur = audit.</span>
+                </div>
+            </div>
+            <div class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <div class="card-title">
+                    <span class="en-inline">Employee Screening Gaps</span>
+                    <span class="fr-inline">Lacunes de Vérification Employés</span>
+                </div>
+                <div class="card-desc">
+                    <span class="en-inline">Security clearances, background checks, and training certifications expire silently. An unscreened budtender = immediate license violation.</span>
+                    <span class="fr-inline">Autorisations de securite, verifications d'antecedents et certifications de formation expirent silencieusement. Un budtender non verifie = violation de licence immediate.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discretion Banner -->
+    <div class="discretion-banner">
+        <h3>
+            <span class="en-inline">🔒 The ANCHORUM Discretion Guarantee</span>
+            <span class="fr-inline">🔒 La Garantie de Discrétion ANCHORUM</span>
+        </h3>
+        <p>
+            <span class="en-inline">We never disclose our client list. Your competitors will never know you use external compliance intelligence. Your data is encrypted at rest, signed in transit, and deleted on your command. No third-party analytics. No marketing pixels. No paper trail leading back to us.</span>
+            <span class="fr-inline">Nous ne divulguons jamais notre liste de clients. Vos concurrents ne sauront jamais que vous utilisez une intelligence de conformite externe. Vos donnees sont chiffrees au repos, signees en transit et supprimees sur votre commande. Pas d'analyses tierces. Pas de pixels marketing. Pas de piste papier nous menant.</span>
+        </p>
+        <div class="discretion-points">
+            <span><span class="icon">◆</span> <span class="en-inline">No client logos on our site</span><span class="fr-inline">Pas de logos clients sur notre site</span></span>
+            <span><span class="icon">◆</span> <span class="en-inline">No case studies with names</span><span class="fr-inline">Pas d'etudes de cas avec noms</span></span>
+            <span><span class="icon">◆</span> <span class="en-inline">No third-party cookies</span><span class="fr-inline">Pas de cookies tiers</span></span>
+            <span><span class="icon">◆</span> <span class="en-inline">Ed25519 signed deletion</span><span class="fr-inline">Suppression signee Ed25519</span></span>
+        </div>
+    </div>
+
+    <!-- Service Modules -->
+    <section class="section" id="modules">
+        <div class="section-header">
+            <div class="section-label">
+                <span class="en-inline">Service Modules</span>
+                <span class="fr-inline">Modules de Service</span>
+            </div>
+            <h2 class="section-title">
+                <span class="en-inline">Five Work Units. One Deterministic Pipeline.</span>
+                <span class="fr-inline">Cinq Unités de Travail. Un Pipeline Déterministe.</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="en-inline">Each module carries a unique Work Unit ID for BlackStar tracking. Extracted data is cryptographically anchored and replayable.</span>
+                <span class="fr-inline">Chaque module porte un ID d'Unite de Travail unique pour le suivi BlackStar. Les donnees extraites sont cryptographiquement ancrees et rejouables.</span>
+            </p>
+        </div>
+        <div class="module-grid">
+            <div class="module-card" data-module-id="WU-CANN-0001">
+                <div class="module-id">WU-CANN-0001</div>
+                <div class="module-title">
+                    <span class="en-inline">License Renewal Pack Extraction</span>
+                    <span class="fr-inline">Extraction Paquet Renouvellement Licence</span>
+                </div>
+                <div class="module-desc">
+                    <span class="en-inline">We extract every required document from your renewal dossier, flag missing items, and generate a completion checklist with deadlines mapped to your provincial regulator's calendar.</span>
+                    <span class="fr-inline">Nous extrayons chaque document requis de votre dossier de renouvellement, signalons les elements manquants et generons une liste de verification avec delais alignes sur le calendrier de votre regulateur provincial.</span>
+                </div>
+            </div>
+            <div class="module-card" data-module-id="WU-CANN-0002">
+                <div class="module-id">WU-CANN-0002</div>
+                <div class="module-title">
+                    <span class="en-inline">Seed-to-Sale Manifest Reconciliation</span>
+                    <span class="fr-inline">Réconciliation Manifest Seed-to-Sale</span>
+                </div>
+                <div class="module-desc">
+                    <span class="en-inline">Cross-reference inventory manifests, batch records, and chain-of-custody documents. Identify mismatches before the regulator does. Generate gap reports with corrective action timelines.</span>
+                    <span class="fr-inline">Recoupement des manifests d'inventaire, registres de lots et documents de chaine de garde. Identifiez les desaccords avant le regulateur. Generez des rapports de lacunes avec delais d'action corrective.</span>
+                </div>
+            </div>
+            <div class="module-card" data-module-id="WU-CANN-0003">
+                <div class="module-id">WU-CANN-0003</div>
+                <div class="module-title">
+                    <span class="en-inline">Tax & Excise Stamp Audit</span>
+                    <span class="fr-inline">Audit Fiscal & Timbres d'Accise</span>
+                </div>
+                <div class="module-desc">
+                    <span class="en-inline">Extract excise stamp records, provincial tax filings, and municipal levy documents. Reconcile against sales data. Flag underpayments and overpayments with dollar-value precision.</span>
+                    <span class="fr-inline">Extraction des registres de timbres d'accise, declarations fiscales provinciales et documents de prelevements municipaux. Reconciliation avec les donnees de vente. Signalez les sous-paiements et surpaiements avec precision en dollars.</span>
+                </div>
+            </div>
+            <div class="module-card" data-module-id="WU-CANN-0004">
+                <div class="module-id">WU-CANN-0004</div>
+                <div class="module-title">
+                    <span class="en-inline">Employee Credential Verification</span>
+                    <span class="fr-inline">Vérification des Credentials Employés</span>
+                </div>
+                <div class="module-desc">
+                    <span class="en-inline">Screen security clearances, background checks, RSA-equivalent certifications, and training records. Generate expiry calendars and automatic renewal alerts for every employee file.</span>
+                    <span class="fr-inline">Verification des autorisations de securite, antecedents, certifications equivalentes RSA et registres de formation. Generez des calendriers d'expiration et alertes de renouvellement automatique pour chaque dossier employe.</span>
+                </div>
+            </div>
+            <div class="module-card" data-module-id="WU-CANN-0005">
+                <div class="module-id">WU-CANN-0005</div>
+                <div class="module-title">
+                    <span class="en-inline">Regulatory Inspection Response Pack</span>
+                    <span class="fr-inline">Paquet de Réponse Inspection Réglementaire</span>
+                </div>
+                <div class="module-desc">
+                    <span class="en-inline">When the inspector arrives, you have 24 hours to produce documents. We pre-assemble your response pack — organized, indexed, and cryptographically timestamped — so you're never scrambling.</span>
+                    <span class="fr-inline">Quand l'inspecteur arrive, vous avez 24 heures pour produire des documents. Nous pre-assemblons votre paquet de reponse — organise, indexe et horodate cryptographiquement — pour que vous ne paniquiez jamais.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-header">
+            <div class="section-label"><span class="en-inline">Pricing</span><span class="fr-inline">Tarification</span></div>
+            <h2 class="section-title"><span class="en-inline">Flat Rate. No Surprises.</span><span class="fr-inline">Forfait. Pas de Surprises.</span></h2>
+            <p class="section-subtitle">
+                <span class="en-inline">Same transparent pricing across all cannabis operators. Dispensary, grower, or distributor — one flat fee per batch.</span>
+                <span class="fr-inline">Même tarification transparente pour tous les operateurs cannabis. Dispensaires, producteurs ou distributeurs — un forfait par lot.</span>
+            </p>
+        </div>
+        <div class="pricing-card">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">
+                <span class="en-inline">Standard Cannabis Batch</span>
+                <span class="fr-inline">Lot Cannabis Standard</span>
+            </div>
+            <div class="price">$35 <span>CAD</span></div>
+            <div class="price-note">
+                <span class="en-inline">Up to 10 documents • 24-hour delivery • Deterministic audit trail • All 5 WU-CANN modules included</span>
+                <span class="fr-inline">Jusqu'à 10 documents • Livraison 24h • Piste d'audit déterministe • Les 5 modules WU-CANN inclus</span>
+            </div>
+            <a href="#intake" class="btn btn-primary" style="width:100%;justify-content:center;">
+                <span class="en-inline">Start Your Batch</span>
+                <span class="fr-inline">Démarrer Votre Lot</span>
+            </a>
+            <div style="margin-top:20px;font-size:12px;color:var(--text-muted);">
+                <span class="en-inline">Enterprise operators: Contact for high-volume API ingress with custom SLA and dedicated WU-CANN prefix.</span>
+                <span class="fr-inline">Operateurs entreprise : Contactez-nous pour ingress API haut volume avec SLA personnalise et prefixe WU-CANN dedie.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intake Form -->
+    <section class="form-section" id="intake">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-title">
+                    <span class="en-inline">Drop Your Cannabis Dossier</span>
+                    <span class="fr-inline">Déposer Votre Dossier Cannabis</span>
+                </div>
+                <div class="form-subtitle">
+                    <span class="en-inline">Deterministic extraction starts the moment you submit. 24-hour delivery. Zero-trust handling.</span>
+                    <span class="fr-inline">L'extraction déterministe commence au moment de la soumission. Livraison 24h. Manipulation zero-trust.</span>
+                </div>
+
+                <form id="intake-form" data-vertical="cannabis" onsubmit="handleSubmit(event)">
+                    <input type="hidden" name="vertical" value="CANNABIS_COMPLIANCE_AUDIT" />
+                    <input type="hidden" name="dossier_type" value="CANNABIS_COMPLIANCE_AUDIT" />
+                    <input type="hidden" name="wu_prefix" value="WU-CANN" />
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Full Name</span>
+                            <span class="fr-inline">Nom Complet</span>
+                        </label>
+                        <input type="text" name="full_name" placeholder="Jean Tremblay" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="compliance@dispensary.ca" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Company / Dispensary / Grow Op</span>
+                            <span class="fr-inline">Entreprise / Dispensaires / Opération de Culture</span>
+                        </label>
+                        <input type="text" name="company" placeholder="GreenLeaf Dispensary Inc." required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Operator Type</span>
+                            <span class="fr-inline">Type d'Opérateur</span>
+                        </label>
+                        <select name="operator_type" required>
+                            <option value="">
+                                <span class="en-inline">Select operator type...</span>
+                                <span class="fr-inline">Sélectionner le type d'opérateur...</span>
+                            </option>
+                            <option value="retail_dispensary">Retail Dispensary / SQDC Partner</option>
+                            <option value="licensed_producer">Licensed Producer (Grower)</option>
+                            <option value="micro_cultivator">Micro-Cultivator</option>
+                            <option value="processor">Processor / Extractor</option>
+                            <option value="distributor">Distributor / Wholesaler</option>
+                            <option value="ancillary">Ancillary Service Provider</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Province</span>
+                            <span class="fr-inline">Province</span>
+                        </label>
+                        <select name="province" required>
+                            <option value="">Select province...</option>
+                            <option value="qc">Québec</option>
+                            <option value="on">Ontario</option>
+                            <option value="bc">British Columbia</option>
+                            <option value="ab">Alberta</option>
+                            <option value="mb">Manitoba</option>
+                            <option value="sk">Saskatchewan</option>
+                            <option value="ns">Nova Scotia</option>
+                            <option value="nb">New Brunswick</option>
+                            <option value="nl">Newfoundland & Labrador</option>
+                            <option value="pe">Prince Edward Island</option>
+                            <option value="nt">Northwest Territories</option>
+                            <option value="nu">Nunavut</option>
+                            <option value="yt">Yukon</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Document Upload (Max 10 files)</span>
+                            <span class="fr-inline">Téléversement de Documents (Max 10 fichiers)</span>
+                        </label>
+                        <div class="file-drop" onclick="document.getElementById('file-input').click()">
+                            <svg class="file-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>
+                                <span class="en-inline">Click to upload or drag files here</span>
+                                <span class="fr-inline">Cliquez pour téléverser ou glissez les fichiers ici</span>
+                            </p>
+                            <div class="file-hint">PDF, DOCX, JPG, PNG — Max 50MB per file</div>
+                        </div>
+                        <input type="file" id="file-input" name="documents" multiple accept=".pdf,.docx,.jpg,.jpeg,.png" style="display:none;" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Priority</span>
+                            <span class="fr-inline">Priorité</span>
+                        </label>
+                        <select name="priority">
+                            <option value="standard">
+                                <span class="en-inline">Standard — 24h delivery</span>
+                                <span class="fr-inline">Standard — Livraison 24h</span>
+                            </option>
+                            <option value="expedited">
+                                <span class="en-inline">Expedited — 6h delivery (+$25)</span>
+                                <span class="fr-inline">Expédié — Livraison 6h (+25 $)</span>
+                            </option>
+                            <option value="urgent">
+                                <span class="en-inline">Urgent — 2h delivery (+$75)</span>
+                                <span class="fr-inline">Urgent — Livraison 2h (+75 $)</span>
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span class="en-inline">Notes / Specific Compliance Target</span>
+                            <span class="fr-inline">Notes / Cible de Conformité Spécifique</span>
+                        </label>
+                        <textarea name="notes" rows="3" placeholder="License renewal due March 15. Need seed-to-sale reconciliation for Lot #GL-2024-0892."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-submit">
+                        <span class="en-inline">Submit to BlackStar Ingress</span>
+                        <span class="fr-inline">Soumettre à Ingress BlackStar</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+
+                    <div class="form-note">
+                        <span class="en-inline">CBI-0 GOVERNED • Ed25519 SIGNED • PLANE 2 PROJECTION ONLY</span>
+                        <span class="fr-inline">GOVERNÉ CBI-0 • SIGNÉ Ed25519 • PROJECTION PLANE 2 UNIQUEMENT</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    ANCHORUM
+                </div>
+                <p class="footer-desc">
+                    <span class="en-inline">Zero-Trust document intelligence for cannabis operators. Deterministic compliance extraction with cryptographic provenance. Your competitors will never know.</span>
+                    <span class="fr-inline">Renseignement documentaire Zero-Trust pour operateurs cannabis. Extraction de conformite deterministe avec provenance cryptographique. Vos concurrents ne sauront jamais.</span>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Tier 1 Verticals</span><span class="fr-inline">Verticaux Tier 1</span></h4>
+                <a href="/services/cannabis/" style="color:var(--accent-cyan);">Cannabis</a>
+                <a href="/services/immobilier/">Real Estate</a>
+                <a href="/services/medical/">Medical & Dental</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Tier 2 Verticals</span><span class="fr-inline">Verticaux Tier 2</span></h4>
+                <a href="/services/transport/">Transportation</a>
+                <a href="/services/horeca/">Bars & Restaurants</a>
+                <a href="/services/auto/">Auto Body</a>
+                <a href="/services/securite/">Security</a>
+                <a href="/services/hypotheque/">Mortgage</a>
+                <a href="/services/ingenierie-et-construction/">Engineering</a>
+                <a href="/services/legal/">Legal</a>
+                <a href="/services/insurance/">Insurance</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Company</span><span class="fr-inline">Entreprise</span></h4>
+                <a href="/about"><span class="en-inline">About</span><span class="fr-inline">À Propos</span></a>
+                <a href="/security"><span class="en-inline">Security</span><span class="fr-inline">Sécurité</span></a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy"><span class="en-inline">Privacy</span><span class="fr-inline">Confidentialité</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 ANCHORUM ZERO-TRUST. <span class="en-inline">All rights reserved.</span><span class="fr-inline">Tous droits réservés.</span></div>
+            <div style="display:flex;gap:16px;"><span>CBI-0</span><span>PLANE 2</span><span>DOC-ID: WU-CANN-001</span></div>
+        </div>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', (lang === 'en' && btn.textContent === 'EN') || (lang === 'fr' && btn.textContent === 'FR'));
+            });
+            localStorage.setItem('anchorum-lang', lang);
+        }
+        const saved = localStorage.getItem('anchorum-lang');
+        if (saved) setLang(saved);
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+
+            // Simulate BlackStar ingress POST
+            console.log('BLACKSTAR INGRESS:', {
+                vertical: data.get('vertical'),
+                dossier_type: data.get('dossier_type'),
+                wu_prefix: data.get('wu_prefix'),
+                operator_type: data.get('operator_type'),
+                province: data.get('province'),
+                priority: data.get('priority'),
+                timestamp_ns: Date.now() * 1000000 // nanoseconds
+            });
+
+            alert(document.body.getAttribute('data-lang') === 'fr'
+                ? 'Dossier soumis à Ingress BlackStar. Verification CBI-0 en cours.'
+                : 'Dossier submitted to BlackStar Ingress. CBI-0 verification in progress.');
+        }
+
+        // File drop visual feedback
+        const fileDrop = document.querySelector('.file-drop');
+        const fileInput = document.getElementById('file-input');
+
+        fileDrop.addEventListener('dragover', (e) => { e.preventDefault(); fileDrop.style.borderColor = 'var(--accent-cyan)'; });
+        fileDrop.addEventListener('dragleave', () => { fileDrop.style.borderColor = 'var(--border-accent)'; });
+        fileDrop.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileDrop.style.borderColor = 'var(--border-accent)';
+            fileInput.files = e.dataTransfer.files;
+            fileDrop.querySelector('p').textContent = e.dataTransfer.files.length + ' file(s) selected';
+        });
+        fileInput.addEventListener('change', () => {
+            fileDrop.querySelector('p').textContent = fileInput.files.length + ' file(s) selected';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+== who references entity_timeline (HOME) ==
+/home/kark/egregore/tests/__pycache__/test_entity_timeline.cpython-312-pytest-9.1.1.pyc
+/home/kark/egregore/tests/__pycache__/test_entity_timeline.cpython-312.pyc
+/home/kark/egregore/tests/__pycache__/test_entity_timeline_widget.cpython-312-pytest-9.1.1.pyc
+/home/kark/egregore/tests/__pycache__/test_entity_timeline_widget.cpython-312.pyc
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/tests/test_entity_timeline_widget.py
+== who references timeline_kernel (HOME) ==
+/home/kark/egregore/entity_timeline.py
+/home/kark/egregore/tests/__pycache__/test_entity_timeline.cpython-312-pytest-9.1.1.pyc
+/home/kark/egregore/tests/__pycache__/test_entity_timeline.cpython-312.pyc
+/home/kark/egregore/tests/test_entity_timeline.py
+== desktop entries ==
+--- /home/kark/Desktop/Egregore.desktop
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Egregore
+Comment=Launch Egregore (Blackstar + SEL-X active)
+Exec=/media/kark/EGREGORE/egregore/EgregoreLauncher.sh
+Icon=/media/kark/EGREGORE/egregore/egregore-icon.svg
+Terminal=true
+Path=/media/kark/EGREGORE/egregore
+Categories=Development;
+StartupNotify=true
+
+--- /home/kark/Desktop/anchorum.desktop
+[Desktop Entry]
+Type=Application
+Name=ANCHORUM
+Comment=Legal Dossier AI — native desktop client
+Exec=/home/kark/blackstar/scripts/start_anchorum_desktop.sh
+Icon=applications-law
+Terminal=false
+Categories=Office;
+
+--- /home/kark/Desktop/blackstar-powerswitch.desktop
+[Desktop Entry]
+Name=BlackStar Power Switch
+Comment=BlackStar Deterministic Runtime — Main Power Switch
+Exec=/usr/bin/python3 /home/kark/blackstar/egregore-gui.py
+Icon=blackstar-icon
+Type=Application
+Terminal=false
+Categories=Development;System;
+StartupNotify=true
+
+== HOME git remotes ==
+remote.origin.url git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git
+remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
+== HOME git commit count ==
+80
+== MEDIA git commit count ==
+33
+
+== MEDIA top-level sizes ==
+47M	/media/kark/EGREGORE/egregore/run.onefile-build
+86M	/media/kark/EGREGORE/egregore/build
+94M	/media/kark/EGREGORE/egregore/prod-venv
+115M	/media/kark/EGREGORE/egregore/tests
+150M	/media/kark/EGREGORE/egregore/fetched
+428M	/media/kark/EGREGORE/egregore/logs
+920M	/media/kark/EGREGORE/egregore/src
+1.1G	/media/kark/EGREGORE/egregore/models
+6.1G	/media/kark/EGREGORE/egregore/frontend
+7.2G	/media/kark/EGREGORE/egregore/venv
+15G	/media/kark/EGREGORE/egregore/rag
+24G	/media/kark/EGREGORE/egregore/payload
+
+== HOME top-level sizes ==
+Terminated
+DONE

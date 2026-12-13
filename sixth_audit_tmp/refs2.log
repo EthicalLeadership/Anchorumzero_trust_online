@@ -1,0 +1,52 @@
+== root-level .py referencing timeline ==
+/home/kark/egregore/entity_timeline.py
+(none above = no root module imports it)
+
+== HOME .py modified since 2026-09-15 ==
+/home/kark/egregore/src/egregore/cli/strategize.py
+/home/kark/egregore/src/egregore/application/strategy/memo_builder.py
+/home/kark/egregore/src/egregore/application/agents/orchestrator.py
+/home/kark/egregore/src/egregore/application/chat_interpreter.py
+/home/kark/egregore/src/egregore/application/http_v1_facades.py
+/home/kark/egregore/src/egregore/interface/anchorum_router.py
+/home/kark/egregore/src/egregore/interface/agent_router.py
+/home/kark/egregore/src/egregore/interface/legal_chat_router.py
+/home/kark/egregore/src/egregore/interface/anchorum_http.py
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/tests/test_entity_timeline_widget.py
+/home/kark/egregore/tests/test_anchorum_client.py
+/home/kark/egregore/tests/test_anchorum_http.py
+/home/kark/egregore/tests/__init__.py
+
+== /home/kark/Desktop/Egregore.desktop ==
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Egregore
+Comment=Launch Egregore (Blackstar + SEL-X active)
+Exec=/media/kark/EGREGORE/egregore/EgregoreLauncher.sh
+Icon=/media/kark/EGREGORE/egregore/egregore-icon.svg
+Terminal=true
+Path=/media/kark/EGREGORE/egregore
+Categories=Development;
+StartupNotify=true
+
+== /home/kark/Desktop/anchorum.desktop ==
+[Desktop Entry]
+Type=Application
+Name=ANCHORUM
+Comment=Legal Dossier AI — native desktop client
+Exec=/home/kark/blackstar/scripts/start_anchorum_desktop.sh
+Icon=applications-law
+Terminal=false
+Categories=Office;
+
+== HOME git remotes ==
+remote.origin.url git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git
+remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
+(blank = no remote)
+
+== HOME git commits / MEDIA git commits ==
+80
+33
+DONE

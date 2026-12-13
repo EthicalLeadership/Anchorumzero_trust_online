@@ -1,0 +1,79 @@
+== HOME log (last 10) ==
+e8382fa chore(gitignore): ignore editor backups, probe markers, python caches
+612eefc chore(gitignore): ignore editor backups, probe markers, python caches
+f9799e2 feat(tools): add ANCHORUM governed tool adapter
+cfee097 chore: add slow-mount tooling
+ddcbcb2 test: record pytest plugin-autoload workaround for slow-mount checkouts
+a9f9c4a widget: timeline corrections — overlay, hit-test, lanes, undated
+1bb50fd kernel: skip entity/label fields in timestamp value-fallback
+ceec5c6 Establish shared timeline kernel boundary
+1e1bb46 Add session memory to conversational agent
+c93bc88 Fix web search and add safe code execution tools
+
+== MEDIA log (last 10) ==
+6951b2b Remove archived legacy orphan modules
+30eb83e Add mission job bridge, persistence, provisioning, and docs
+984e787 Add mission job bridge, persistence, provisioning, and docs
+8b7a572 anchorum chat: include audio transcript digest in legal case context
+ec774e9 anchorum: case CRUD — POST/DELETE /cases + desktop New/Delete case buttons
+0f78312 desktop: Fetch + Email tabs — consent-gated file fetch and IMAP ingestion
+53dd6d2 anchorum: audio/video evidence — local whisper transcription stage
+d68c455 paths: derive EGREGORE_REPO_ROOT from repo location, not /opt/egregore
+2c1c251 payload: sync Job CRUD — anchorum_router /jobs routes + desktop Jobs tab
+05fd515 anchorum: Job CRUD — /jobs API routes + desktop Jobs tab
+
+== does MEDIA know HOME HEAD? ==
+fatal: git cat-file: could not get object info
+
+== HOME origin/main ==
+ac51a47 evidence: Trust Core E1 court-grade layer + P0 review gate closure
+d9ad407 docs: entity-name sign-off in ADR approval tables
+afb1af6 docs: complete buyer-ready documentation package
+== MEDIA origin/main ==
+ac51a47 evidence: Trust Core E1 court-grade layer + P0 review gate closure
+d9ad407 docs: entity-name sign-off in ADR approval tables
+afb1af6 docs: complete buyer-ready documentation package
+
+== HOME refs ==
+1dfaaaefcc5f3152f6419883eb51b2dd2f132553 refs/agents/a1a95c57-5f06-4b52-a9b3-2573c0e04152/checkpoints/turn/0
+2f7bf7290d06e91506820925876b777a29b2ea62 refs/agents/a1a95c57-5f06-4b52-a9b3-2573c0e04152/checkpoints/turn/1
+e06acf484ec5d9092f79cb52806f3a7e3cc06ced refs/cline/checkpoints/1787448096667_6f928/1
+48788cad1ee2eaec911f44f94e558d3f808ddeaf refs/cline/checkpoints/1787448096667_6f928/2
+e8b83dc802ff9983b623bd011450da6a9411f284 refs/cline/checkpoints/1787448096667_6f928/3
+6c22c2e6e6b5985d40bceec46340b89b59a6f11e refs/cline/checkpoints/1787448096667_6f928/4
+4847a728e483a7fb0f79be86b08ff7ec8f85defb refs/cline/checkpoints/1787448482311_zowxv/1
+f5b31782f03c9c6609b7b73a9e4e212ec3b438ca refs/cline/checkpoints/1787631656196_fgjo1/1
+28ad472a8b3d503edc29ea5ed4141134abe2ea7f refs/cline/checkpoints/1787634355299_ogqzv/1
+e06399177ce6a17081bf5753b7bd2b9a80b5c131 refs/cline/checkpoints/1787644467764_92r26/1
+6b9c8c53743b481d32c6c24f698a40b2609c36e2 refs/cline/checkpoints/1787644935022_pvyyg/1
+2e604a62709a98eeed97bb9eeeef04bec17176b8 refs/cline/checkpoints/1787646206976_m9d4o/1
+
+== HOME status (first 25) ==
+
+== MEDIA status (first 25) ==
+M  .agents/prompts/anchorum_forensic_audit.md
+M  .agents/prompts/elite_self_study_standard.md
+M  .agents/skills/cloudflare/SKILL.md
+M  .agents/skills/elite_self_study/SKILL.md
+M  .env.blackstar-backup-20260722_102659
+A  .env.example
+M  .factory-root
+M  .github/workflows/ci.yml
+M  .gitignore
+M  .library/halliday_protocols_training_ready.md
+M  .library/lookup_pairing.py
+M  .library/primary_pairings_biology_campbell.md
+M  .library/primary_pairings_chemistry_mcmurry.md
+M  .library/primary_pairings_physics_griffiths_quantum_mechanics.md
+M  .library/primary_pairings_physics_halliday_resnick_walker.md
+M  .library/protocols/README.md
+M  .library/protocols/TEMPLATE.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch01_born_probability.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch02_davisson_germer.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch02_de_broglie_matter_waves.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch03_born_jordan_matrix_mechanics.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch03_heisenberg_matrix_mechanics.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch04_heisenberg_uncertainty.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch04_stern_gerlach.md
+M  .library/protocols/physics_griffiths_quantum_mechanics_ch05_pauli_exclusion.md
+DONE

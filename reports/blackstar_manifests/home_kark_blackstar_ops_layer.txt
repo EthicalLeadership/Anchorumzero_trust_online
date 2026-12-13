@@ -1,0 +1,13 @@
+ROOT: /home/kark/blackstar_ops_layer
+GENERATED: 2026-05-20T23:55:36-04:00
+
+[DIRS]
+/home/kark/blackstar_ops_layer
+
+[FILES]
+/home/kark/blackstar_ops_layer/BLACKSTAR_SYSTEM_SPEC.md
+/home/kark/blackstar_ops_layer/EXECUTION_CONTRACT_SPEC.md
+/home/kark/blackstar_ops_layer/MVP_SCOPE_SPEC.md
+/home/kark/blackstar_ops_layer/PERSISTENCE_CONSTRAINT_SPEC.md
+/home/kark/blackstar_ops_layer/PRODUCT_UX_DATA_MODEL_SPEC.md
+/home/kark/blackstar_ops_layer/SAAS_ARCHITECTURE_SPEC.md

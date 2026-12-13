@@ -1,0 +1,132 @@
+== systemctl state ==
+enabled
+active
+ExecStart={ path=/media/kark/EGREGORE/egregore/.venv/bin/uvicorn ; argv[]=/media/kark/EGREGORE/egregore/.venv/bin/uvicorn egregore.interface.anchorum_http:create_app --factory --host 0.0.0.0 --port 8444 --ssl-keyfile /etc/egregore/ssl/anchorum.key --ssl-certfile /etc/egregore/ssl/anchorum.crt ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Environment=PYTHONPATH=/media/kark/EGREGORE/egregore/src ANCHORUM_CHAT_MODEL=coder-ft-v2
+WorkingDirectory=/media/kark/EGREGORE/egregore
+User=kark
+FragmentPath=/etc/systemd/system/anchorum-http-8444.service
+
+== systemd units on disk ==
+anchorum-http-8444.service
+anchorum-http.service
+anchorum.service
+blackstar-anchorum-http.service
+blackstar-core.service
+blackstar-daemon.service
+blackstar-dashboard.service
+blackstar-gateway.service
+blackstar-gearbox.service
+blackstar-hardware.service
+blackstar-host-partition.service
+blackstar-http.service
+blackstar-plane-executor.service
+blackstar.service.bak.2026-06-10-083433
+blackstar.target
+blackstar-update.service
+blackstar-update.service.d
+blackstar-update.timer
+egregore-anchorum-legal.service
+egregore-anchorum-router.service
+egregore-bridge.service
+egregore-core-agent.service
+egregore-core-agent.service.d
+egregore-core-api.service
+egregore-dispatcher.service
+egregore-dispatcher.timer
+egregore-ems.service
+egregore-final-audit.service
+egregore-final-audit.timer
+egregore-index.service
+egregore-index.timer
+egregore-infra.target
+egregore-infra.target.wants
+egregore-nats.service
+egregore-neurons-batch.service
+egregore-neurons-batch.timer
+egregore-neuron@.service
+egregore-policy-engine.service
+egregore-policy-engine.timer
+egregore-postgres.service
+egregore-pulse-agent.service
+egregore-pulse-agent.service.d
+egregore-red-team.service
+egregore-red-team.timer
+egregore-semantic-index.service
+egregore-semantic-index.timer
+egregore.service
+egregore.target
+egregore.target.wants
+
+== grep WorkingDirectory/ExecStart in all units ==
+/etc/systemd/system/anchorum-http-8444.service:9:WorkingDirectory=/media/kark/EGREGORE/egregore
+/etc/systemd/system/anchorum-http-8444.service:10:Environment=PYTHONPATH=/media/kark/EGREGORE/egregore/src
+/etc/systemd/system/anchorum-http-8444.service:13:ExecStart=/media/kark/EGREGORE/egregore/.venv/bin/uvicorn egregore.interface.anchorum_http:create_app --factory --host 0.0.0.0 --port 8444 --ssl-keyfile /etc/egregore/ssl/anchorum.key --ssl-certfile /etc/egregore/ssl/anchorum.crt
+/etc/systemd/system/anchorum-http.service:10:WorkingDirectory=/media/kark/EGREGORE/egregore
+/etc/systemd/system/anchorum-http.service:24:ExecStart=/media/kark/EGREGORE/egregore/.venv/bin/uvicorn egregore.interface.anchorum_http:create_app --factory --host 0.0.0.0 --port 8443 --ssl-keyfile /etc/egregore/ssl/anchorum.key --ssl-certfile /etc/egregore/ssl/anchorum.crt
+/etc/systemd/system/anchorum.service:9:WorkingDirectory=/home/kark/blackstar
+/etc/systemd/system/anchorum.service:14:Environment="PYTHONPATH=/home/kark/blackstar/src"
+/etc/systemd/system/anchorum.service:27:ExecStart=/home/kark/blackstar/.venv/bin/python3 -m anchorum.forensic.core.batch_runner \
+/etc/systemd/system/blackstar-daemon.service:9:WorkingDirectory=/home/kark/blackstar
+/etc/systemd/system/blackstar-daemon.service:10:Environment="PYTHONPATH=/home/kark/blackstar/src"
+/etc/systemd/system/blackstar-daemon.service:13:ExecStart=/home/kark/Dossier Molson/.venv/bin/python3 /home/kark/blackstar/blackstar_rest_server_v2.py
+/etc/systemd/system/blackstar-dashboard.service:9:WorkingDirectory=/home/kark/blackstar
+/etc/systemd/system/blackstar-dashboard.service:10:ExecStart=/home/kark/blackstar/start_dashboard.sh
+/etc/systemd/system/blackstar-hardware.service:10:WorkingDirectory=/home/kark/blackstar
+/etc/systemd/system/blackstar-hardware.service:12:ExecStart=/home/kark/blackstar/venv/bin/python3 /home/kark/blackstar/src/blackstar_hardware.py
+/etc/systemd/system/blackstar-host-partition.service:11:WorkingDirectory=/home/kark/Desktop/BlackStar Unziped/blackstar_deployment_pipeline/deploy
+/etc/systemd/system/blackstar-host-partition.service:12:ExecStart=/usr/bin/bash -c 'exec "/home/kark/Desktop/BlackStar Unziped/blackstar_deployment_pipeline/deploy/scripts/host_partition.sh"'
+/etc/systemd/system/blackstar-http.service:10:ExecStart=/opt/blackstar/venv/bin/python -m uvicorn src.blackstar.interfaces.http.main:app --host 127.0.0.1 --port 8080
+/etc/systemd/system/blackstar-http.service:11:WorkingDirectory=/opt/blackstar
+/etc/systemd/system/blackstar-update.service:8:WorkingDirectory=/home/kark/blackstar
+/etc/systemd/system/blackstar-update.service:9:Environment=PYTHONPATH=/home/kark/blackstar/src
+/etc/systemd/system/blackstar-update.service:11:ExecStart=/bin/bash -c '\
+/etc/systemd/system/blackstar-update.service:15:  PYTHONPATH=src python -m pytest tests/ -q --tb=line || \
+/etc/systemd/system/egregore-anchorum-legal.service:9:WorkingDirectory=/media/kark/EGREGORE/egregore
+/etc/systemd/system/egregore-anchorum-legal.service:10:ExecStart=/media/kark/EGREGORE/egregore/.venv/bin/python /home/kark/egregore-core-agent/workspace/legal/anchorum_legal_service.py
+/etc/systemd/system/egregore-anchorum-router.service:9:WorkingDirectory=/media/kark/EGREGORE/egregore
+/etc/systemd/system/egregore-anchorum-router.service:10:Environment=PYTHONPATH=/media/kark/EGREGORE/egregore/src
+/etc/systemd/system/egregore-anchorum-router.service:11:ExecStart=/media/kark/EGREGORE/egregore/.venv/bin/python /tmp/anchorum_chat_proxy.py
+/etc/systemd/system/egregore-bridge.service:11:ExecStart=/usr/bin/node /usr/local/bin/egregore-bridge.mjs
+/etc/systemd/system/egregore-core-agent.service:11:ExecStart=/usr/bin/node /usr/local/bin/egregore-agent.mjs
+
+== env PYTHONPATH ==
+PYTHONPATH=[]
+
+== .pth in HOME venv ==
+/home/kark/egregore/.venv/lib/python3.12/site-packages/a1_coverage.pth
+/home/kark/egregore/.venv/lib/python3.12/site-packages/distutils-precedence.pth
+/home/kark/egregore/.venv/lib/python3.12/site-packages/__editable__.egregore-0.6.0.pth
+/home/kark/egregore/.venv/lib/python3.12/site-packages/__editable__.red_dart-0.1.0.pth
+--- contents ---
+==> /home/kark/egregore/.venv/lib/python3.12/site-packages/a1_coverage.pth <==
+import sys; exec('import os\n\nif os.getenv("COVERAGE_PROCESS_START") or os.getenv("COVERAGE_PROCESS_CONFIG"):\n try:\n  import coverage\n except:\n  pass\n else:\n  coverage.process_startup(slug="pth")')
+
+==> /home/kark/egregore/.venv/lib/python3.12/site-packages/distutils-precedence.pth <==
+import os; var = 'SETUPTOOLS_USE_DISTUTILS'; enabled = os.environ.get(var, 'local') == 'local'; enabled and __import__('_distutils_hack').add_shim(); 
+
+==> /home/kark/egregore/.venv/lib/python3.12/site-packages/__editable__.egregore-0.6.0.pth <==
+/mnt/blackstar/vol-hdd-a/home_data_blackstar/egregore/src
+
+==> /home/kark/egregore/.venv/lib/python3.12/site-packages/__editable__.red_dart-0.1.0.pth <==
+/mnt/blackstar/vol-hdd-a/Dossier Molson/Red dart/src
+
+== venv interpreters ==
+lrwxrwxrwx 1 kark kark  7 Jul 21 13:43 /home/kark/egregore/.venv/bin/python -> python3
+lrwxrwxrwx 1 kark kark 16 Jul 21 13:43 /home/kark/egregore/.venv/bin/python3 -> /usr/bin/python3
+lrwxrwxrwx 1 kark kark  7 Jul 21 13:43 /home/kark/egregore/.venv/bin/python3.12 -> python3
+-rwxr-xr-x 1 kark kark 8020928 Aug 16 13:04 /media/kark/EGREGORE/egregore/.venv/bin/python
+-rwxr-xr-x 1 kark kark 8020928 Aug 16 13:04 /media/kark/EGREGORE/egregore/.venv/bin/python3
+-rwxr-xr-x 1 kark kark 8020928 Aug 16 13:04 /media/kark/EGREGORE/egregore/.venv/bin/python3.12
+
+== repo+venv sizes ==
+0	/home/kark/egregore
+80G	/media/kark/EGREGORE/egregore
+14G	/home/kark/egregore/.venv
+11G	/media/kark/EGREGORE/egregore/.venv
+
+== df ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb5       912G  281G  631G  31% /mnt/blackstar/vol-hdd-a
+/dev/sdc1       954G   80G  875G   9% /media/kark/EGREGORE
+DONERT

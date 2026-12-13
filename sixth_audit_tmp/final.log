@@ -1,0 +1,170 @@
+== mtimes/sizes key files ==
+2026-09-16 12:42:13.381302345 -0400      58809 /home/kark/egregore/anchorum_desktop.py
+2026-08-18 13:06:59.240000000 -0400      58809 /media/kark/EGREGORE/egregore/anchorum_desktop.py
+2026-08-19 04:09:45.524499250 -0400      24524 /home/kark/egregore/egregore-chat-app.py
+2026-08-20 22:51:37.940000000 -0400      36986 /media/kark/EGREGORE/egregore/egregore-chat-app.py
+2026-08-14 04:01:20.504192888 -0400       3407 /home/kark/egregore/ui_text.py
+2026-08-14 04:01:20.500000000 -0400       3407 /media/kark/EGREGORE/egregore/ui_text.py
+2026-09-16 11:33:36.864870548 -0400      20293 /home/kark/egregore/entity_timeline.py
+2026-09-16 10:54:36.058786588 -0400       4451 /home/kark/egregore/timeline_kernel.py
+
+== entity_timeline referenced in desktop? ==
+
+== MEDIA-only module heads ==
+--- trust_router.py  [30546 bytes 2026-08-21 00:34:41.890000000 -0400]
+"""
+Trust & Safety Router — Fort Knox v6 (A+ Mastery).
+
+Production-grade governance endpoint. Every previous P0, P1, and P2
+has been addressed. This module is designed to be compiled by Nuitka,
+encrypted, and shipped as part of the Egregor protected core.
+
+Changes from v5:
+- HMAC verification precedes nonce consumption (prevents nonce exhaustion DoS)
+- NonceCache hard-enforces max_size with deterministic eviction
+
+--- core_proxy.py  [887 bytes 2026-08-27 21:04:57.490000000 -0400]
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import httpx
+
+app = FastAPI(title="Egregore Core Proxy")
+
+EMS_URL = "http://127.0.0.1:8001"
+
+@app.get("/health")
+async def health():
+
+--- core_stub.py  [926 bytes 2026-08-27 18:47:53.820000000 -0400]
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import httpx
+
+app = FastAPI(title="Core Stub")
+
+EMS_URL = "http://127.0.0.1:8001"
+
+@app.get("/health")
+async def health():
+
+--- kimi_host.py  [18768 bytes 2026-09-10 09:34:54.460000000 -0400]
+"""Layer-wise Kimi K2 (DeepSeek-V3 style) inference host.
+
+This is the model host that ANCHORUM routes through instead of the full
+Transformers loader. It keeps the attention/norm/router/shared-expert weights
+resident (``ResidentWeights``) and pages the routed experts on demand
+(``ExpertPager``), running the reference MLA attention and noaux-TC MoE gating
+exactly as in ``modeling_deepseek.py`` in fp32 for determinism.
+"""
+
+import math
+
+--- serve_mycoder.py  [3806 bytes 2026-08-20 21:28:21.420000000 -0400]
+#!/usr/bin/env python3
+"""Direct GPU server for my-coder-ft with streaming support."""
+import json, time, uuid
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from llama_cpp import Llama
+
+MODEL_PATH = "/mnt/blackstar/vol-hdd-a/models/gguf/specialized/my_coder_ft_fixed-Q4_K_M.gguf"
+
+print("Loading my-coder-ft...")
+llm = egregore(
+
+--- simple_proxy.py  [1006 bytes 2026-08-21 11:58:32.310000000 -0400]
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse, StreamingResponse
+import httpx
+
+app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+_EMS = "http://127.0.0.1:8001"
+
+
+--- stub_ems.py  [800 bytes 2026-08-27 18:37:49.120000000 -0400]
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="Stub EMS")
+
+class Message(BaseModel):
+    role: str
+    content: str
+
+class ChatRequest(BaseModel):
+
+== scripts content cmp ==
+SAME anchorum_deep_validation.py
+SAME bootstrap_bccbp.py
+SAME check_local_services.sh
+SAME cleanup_artifacts.sh
+SAME create_seed_cells.py
+SAME dashboard_server.py
+SAME deploy_rfe.sh
+SAME download_factory_models.sh
+SAME factory_histogram.py
+SAME factory_replay.py
+SAME factory_weekly_report.py
+SAME federation_handshake_watcher.py
+SAME fix_m5_det.py
+SAME init_db.sql
+SAME init_rag.py
+SAME install_python.sh
+SAME legal_kill_test.py
+HOME-ONLY migrations
+SAME mini_gauntlet.sh
+SAME phase6_gauntlet.sh
+SAME pipeline_sandbox.py
+HOME-ONLY __pycache__
+SAME red_dart_launcher.py
+SAME run_chat_server.sh
+SAME seal_evidence_package.py
+SAME smoke_test.sh
+SAME start_anchorum_desktop.sh
+SAME start_anchorum_http.sh
+SAME usb_daily_backup.sh
+SAME verify_archives.sh
+SAME verify_block_chain.py
+SAME verify_evidence_package.py
+SAME verify_health.sh
+SAME verify_selx_closure.sh
+
+== external paths referenced by systemd ==
+ls: cannot access '/tmp/anchorum_chat_proxy.py': No such file or directory
+drwxrwsr-x 30 kark kark 4096 Aug 24 18:42 /home/kark/egregore-core-agent
+-rw-rw-r-- 1 kark egregore-agent 19023 Sep  8 13:25 /home/kark/egregore-core-agent/workspace/legal/anchorum_legal_service.py
+total 8
+-rw-r--r-- 1 kark kark 1151 Sep 14 19:30 anchorum.crt
+-rw------- 1 kark kark 1704 Sep 14 19:30 anchorum.key
+
+== desktop entries ==
+/home/kark/Desktop/anchorum.desktop
+/home/kark/Desktop/blackstar-powerswitch.desktop
+/home/kark/Desktop/Egregore.desktop
+
+== models dir ==
+gguf
+1.1G	/media/kark/EGREGORE/egregore/models
+
+== blackstar-update.service ==
+[Unit]
+Description=Blackstar Pioneer 1 Auto-Update
+After=network.target
+
+[Service]
+Type=oneshot
+User=kark
+WorkingDirectory=/home/kark/blackstar
+Environment=PYTHONPATH=/home/kark/blackstar/src
+Environment=HOME=/home/kark
+ExecStart=/bin/bash -c '\
+  cd /home/kark/blackstar && \
+  git fetch origin && \
+  git status && \
+  PYTHONPATH=src python -m pytest tests/ -q --tb=line || \
+  echo "UPDATE_BLOCKED: tests failed" >> /home/kark/blackstar/.update_log'
+StandardOutput=journal
+StandardError=journal
+DONE

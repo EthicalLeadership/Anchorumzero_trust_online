@@ -1,0 +1,48 @@
+== src/egregore/application/agents ==
+Files /home/kark/egregore/src/egregore/application/agents/orchestrator.py and /media/kark/EGREGORE/egregore/src/egregore/application/agents/orchestrator.py differ
+
+== src/egregore/interface ==
+Files /home/kark/egregore/src/egregore/interface/agent_router.py and /media/kark/EGREGORE/egregore/src/egregore/interface/agent_router.py differ
+Only in /home/kark/egregore/src/egregore/interface: anchorum_adapter.py
+Only in /home/kark/egregore/src/egregore/interface: anchorum_adapter.pyp
+Files /home/kark/egregore/src/egregore/interface/anchorum_http.py and /media/kark/EGREGORE/egregore/src/egregore/interface/anchorum_http.py differ
+Only in /media/kark/EGREGORE/egregore/src/egregore/interface: anchorum_http.py.bak.20260828212026
+Only in /media/kark/EGREGORE/egregore/src/egregore/interface: anchorum_http.py.bak.20260828212100
+Files /home/kark/egregore/src/egregore/interface/anchorum_router.py and /media/kark/EGREGORE/egregore/src/egregore/interface/anchorum_router.py differ
+Files /home/kark/egregore/src/egregore/interface/bootstrap.py and /media/kark/EGREGORE/egregore/src/egregore/interface/bootstrap.py differ
+Only in /home/kark/egregore/src/egregore/interface: legal_chat_router.py
+Files /home/kark/egregore/src/egregore/interface/__main__.py and /media/kark/EGREGORE/egregore/src/egregore/interface/__main__.py differ
+Only in /media/kark/EGREGORE/egregore/src/egregore/interface: trust_safety_router_OLD.py
+Only in /media/kark/EGREGORE/egregore/src/egregore/interface: trust_safety_router.py
+
+== src/egregore/governance ==
+Only in /media/kark/EGREGORE/egregore/src/egregore/governance: command_allow_list.py
+Only in /media/kark/EGREGORE/egregore/src/egregore/governance: consent_registry.py
+
+== src/egregore/domain ==
+Only in /home/kark/egregore/src/egregore/domain: artifact
+Only in /home/kark/egregore/src/egregore/domain: epistemic_mapper.py
+Only in /home/kark/egregore/src/egregore/domain: epistemic.py
+Only in /home/kark/egregore/src/egregore/domain: practice
+Only in /home/kark/egregore/src/egregore/domain: validation.py
+
+== web ==
+diff: /home/kark/egregore/web: No such file or directory
+diff: /media/kark/EGREGORE/egregore/web: No such file or directory
+
+== tools ==
+Only in /home/kark/egregore/tools: import_health_check.sh
+Only in /home/kark/egregore/tools: pytest-fast
+
+== anchorum ==
+
+== test file counts (HOME / MEDIA) ==
+216
+201
+
+== HOME src/egregore dirs ==
+aegis_hive application assurance bus cells cli constitution.py cortex dashboard.py domain dossiers dt1 ems factory governance http_api infrastructure __init__.py interface kernel models patterns pipeline powertrain __pycache__ py.typed rfe services shared tooling tools version.py 
+
+== MEDIA src/egregore dirs ==
+aegis_hive application bus cells cli cortex dashboard.py domain dossiers dt1 ems factory governance http_api infrastructure __init__.py interface kernel models patterns pipeline powertrain __pycache__ py.typed rfe services shared tooling tools version.py 
+DONE

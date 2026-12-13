@@ -1,0 +1,22 @@
+== HOME: git remote -v ==
+origin	git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git (fetch)
+origin	git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git (push)
+(exit=0)
+== HOME: config origin url ==
+git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git
+== HOME: status -sb ==
+## main
+
+== pytest rootdir from HOME ==
+rootdir: /mnt/blackstar/vol-hdd-a/home_data_blackstar/egregore
+configfile: pyproject.toml
+collected 25 items
+========================= 25 tests collected in 22.05s =========================
+
+== pytest rootdir from MEDIA ==
+
+== python version HOME venv ==
+Python 3.12.3
+== python version MEDIA venv ==
+Python 3.12.3
+DONE

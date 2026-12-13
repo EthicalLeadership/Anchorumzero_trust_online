@@ -1,0 +1,113 @@
+== Egregore.desktop ==
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Egregore
+Comment=Launch Egregore (Blackstar + SEL-X active)
+Exec=/media/kark/EGREGORE/egregore/EgregoreLauncher.sh
+Icon=/media/kark/EGREGORE/egregore/egregore-icon.svg
+Terminal=true
+Path=/media/kark/EGREGORE/egregore
+Categories=Development;
+StartupNotify=true
+
+== anchorum.desktop ==
+[Desktop Entry]
+Type=Application
+Name=ANCHORUM
+Comment=Legal Dossier AI — native desktop client
+Exec=/home/kark/blackstar/scripts/start_anchorum_desktop.sh
+Icon=applications-law
+Terminal=false
+Categories=Office;
+
+== blackstar-powerswitch.desktop ==
+[Desktop Entry]
+Name=BlackStar Power Switch
+Comment=BlackStar Deterministic Runtime — Main Power Switch
+Exec=/usr/bin/python3 /home/kark/blackstar/egregore-gui.py
+Icon=blackstar-icon
+Type=Application
+Terminal=false
+Categories=Development;System;
+StartupNotify=true
+
+== HOME git remotes (local config) ==
+branch.agents/active-ai-under-egregore.vscode-merge-base=origin/main
+remote.origin.url=git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git
+remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+(blank = none)
+
+== commit counts ==
+80
+33
+
+== is MEDIA HEAD an ancestor of HOME HEAD? ==
+fatal: Not a valid commit name 6951b2b9fc33830c92305cb2ece1696f6470b238
+exit=128
+
+== MEDIA branches ==
++ agents/active-ai-under-egregore
+  backup/docs-package-original
+  backup/pre-pseudonym-cleanup
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/copilot/inspect-commercial-value
+  remotes/origin/main
+
+== filesystem types ==
+ext2/ext3 /home/kark/egregore
+exfat /media/kark/EGREGORE/egregore
+
+== refs to entity_timeline in tests/ ==
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/tests/test_entity_timeline_widget.py
+== refs in src/egregore/interface ==
+
+== entity_timeline.py first 45 lines ==
+#!/usr/bin/env python3
+"""Entity Timeline — canvas view of ANCHORUM case events.
+
+Dots on a time axis plus a read-only detail pane.
+
+    view = EntityTimeline(parent)
+    view.set_events(events)             # fits only on the first load
+    view.set_events(events, fit=True)   # explicit refit
+    view.fit_to_events()                # Fit button / double-click
+
+``set_events`` auto-fits on the first data load only, so refreshes keep the
+operator's viewport, and the selection overlay is drawn beneath the event
+dots. Text handling is injected through ``text_adapter`` so this module stays
+importable without the desktop layer — the app passes a ``ui_text``-backed
+adapter. The pure event and timestamp logic lives in :mod:`timeline_kernel`,
+whose names are re-exported here for existing callers.
+"""
+
+from __future__ import annotations
+
+import json
+import tkinter as tk
+from datetime import UTC, datetime
+from collections.abc import Iterable
+from tkinter import ttk
+from typing import Any
+
+from timeline_kernel import (
+    ENTITY_FIELD_RANKING,
+    LABEL_FIELD_RANKING,
+    TIMESTAMP_FIELD_RANKING,
+    TimelineEvent,
+    detect_entity,
+    detect_label,
+    detect_timestamp,
+    format_timestamp,
+    normalize_events,
+    parse_timestamp,
+)
+
+# --------------------------------------------------------------------------
+# Geometry / palette
+# --------------------------------------------------------------------------
+
+PAD_LEFT = 18
+DONE

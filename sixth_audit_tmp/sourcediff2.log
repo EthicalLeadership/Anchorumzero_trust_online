@@ -1,0 +1,207 @@
+== key file presence ==
+ui_text.py             H:Y M:Y
+entity_timeline.py     H:Y M:-
+timeline_kernel.py     H:Y M:-
+anchorum_desktop.py    H:Y M:Y
+trust_router.py        H:- M:Y
+core_proxy.py          H:- M:Y
+core_stub.py           H:- M:Y
+kimi_host.py           H:- M:Y
+serve_mycoder.py       H:- M:Y
+simple_proxy.py        H:- M:Y
+stub_ems.py            H:- M:Y
+workspace.db           H:Y M:Y
+
+== key file sizes + md5 ==
+-- ui_text.py
+H 3407 /home/kark/egregore/ui_text.py
+M 3407 /media/kark/EGREGORE/egregore/ui_text.py
+aa8cb90313887e8c99b684c70ee15139  /home/kark/egregore/ui_text.py
+aa8cb90313887e8c99b684c70ee15139  /media/kark/EGREGORE/egregore/ui_text.py
+-- anchorum_desktop.py
+H 58809 /home/kark/egregore/anchorum_desktop.py
+M 58809 /media/kark/EGREGORE/egregore/anchorum_desktop.py
+e719f782b6540adfe470e99d307bd411  /home/kark/egregore/anchorum_desktop.py
+e719f782b6540adfe470e99d307bd411  /media/kark/EGREGORE/egregore/anchorum_desktop.py
+-- egregore-chat-app.py
+H 24524 /home/kark/egregore/egregore-chat-app.py
+M 36986 /media/kark/EGREGORE/egregore/egregore-chat-app.py
+2e70ea5058ac778cb996b24e87af014d  /home/kark/egregore/egregore-chat-app.py
+ba7b352e939807f760debce2a3061d97  /media/kark/EGREGORE/egregore/egregore-chat-app.py
+-- entity_timeline.py
+H 20293 /home/kark/egregore/entity_timeline.py
+c0342d65566e4eb297197cf8bd8c1962  /home/kark/egregore/entity_timeline.py
+
+== src path list diff (maxdepth 3) ==
+14d13
+< src/asds/application/.mypy_cache
+20d18
+< src/asds/domain/.mypy_cache
+32a31
+> src/egregore/aegis_hive/.mypy_cache
+65d63
+< src/egregore/application/epistemic_mapping.py
+86d83
+< src/egregore/application/intelligence
+113,114d109
+< src/egregore/application/strategy
+< src/egregore/application/swarm
+121,126d115
+< src/egregore/assurance
+< src/egregore/assurance/assurance_engine.py
+< src/egregore/assurance/control_models.py
+< src/egregore/assurance/__init__.py
+< src/egregore/assurance/.mypy_cache
+< src/egregore/assurance/__pycache__
+145d133
+< src/egregore/cli/agent.py
+148,152d135
+< src/egregore/cli/intel.py
+< src/egregore/cli/.mypy_cache
+< src/egregore/cli/__pycache__
+< src/egregore/cli/strategize.py
+< src/egregore/constitution.py
+157d139
+< src/egregore/cortex/__pycache__
+162d143
+< src/egregore/domain/artifact
+166,167d146
+< src/egregore/domain/epistemic_mapper.py
+< src/egregore/domain/epistemic.py
+185d163
+< src/egregore/domain/practice
+196d173
+< src/egregore/domain/validation.py
+213d189
+< src/egregore/dossiers/__pycache__
+237a214
+> src/egregore/ems/.mypy_cache
+259a237,238
+> src/egregore/governance/command_allow_list.py
+> src/egregore/governance/consent_registry.py
+264d242
+< src/egregore/governance/.mypy_cache
+296a275
+> src/egregore/infrastructure/kimik2_layerwise_loader_adapter.py
+306d284
+< src/egregore/infrastructure/.mypy_cache
+324,325d301
+< src/egregore/interface/anchorum_adapter.py
+< src/egregore/interface/anchorum_adapter.pyp
+326a303,304
+> src/egregore/interface/anchorum_http.py.bak.20260828212026
+> src/egregore/interface/anchorum_http.py.bak.20260828212100
+345d322
+< src/egregore/interface/legal_chat_router.py
+362a340,341
+> src/egregore/interface/trust_safety_router_OLD.py
+> src/egregore/interface/trust_safety_router.py
+393d371
+< src/egregore/pipeline/__pycache__
+399d376
+< src/egregore/powertrain/__pycache__
+402d378
+< src/egregore/__pycache__/constitution.cpython-312.pyc
+430d405
+
+== src content diff summary ==
+Only in /home/kark/egregore/src/asds/application: .mypy_cache
+Only in /home/kark/egregore/src/asds/domain: .mypy_cache
+Only in /media/kark/EGREGORE/egregore/src/egregore/aegis_hive: .mypy_cache
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools.data.json
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools.meta.json
+Files /home/kark/egregore/src/egregore/application/agents/orchestrator.py and /media/kark/EGREGORE/egregore/src/egregore/application/agents/orchestrator.py differ
+Only in /home/kark/egregore/src/egregore/application: epistemic_mapping.py
+Files /home/kark/egregore/src/egregore/application/inference_service.py and /media/kark/EGREGORE/egregore/src/egregore/application/inference_service.py differ
+Only in /home/kark/egregore/src/egregore/application: intelligence
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/abc.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/abc.meta.json differ
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: annotated_types
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: anyio
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: argparse.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: argparse.meta.json
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/_ast.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/_ast.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/ast.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/ast.meta.json differ
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: asyncio
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _asyncio.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _asyncio.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: base64.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: base64.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: binascii.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: binascii.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _bisect.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: bisect.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _bisect.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: bisect.meta.json
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/_blake2.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/_blake2.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/builtins.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/builtins.meta.json differ
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _bz2.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: bz2.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _bz2.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: bz2.meta.json
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/_codecs.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/_codecs.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/codecs.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/codecs.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/collections/abc.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/collections/abc.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/collections/__init__.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/collections/__init__.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/_collections_abc.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/_collections_abc.meta.json differ
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: colorsys.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: colorsys.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _compression.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: _compression.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: concurrent
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/contextlib.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/contextlib.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/_contextvars.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/_contextvars.meta.json differ
+Files /home/kark/egregore/src/egregore/application/.mypy_cache/3.12/contextvars.meta.json and /media/kark/EGREGORE/egregore/src/egregore/application/.mypy_cache/3.12/contextvars.meta.json differ
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: copy.data.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: copy.meta.json
+Only in /home/kark/egregore/src/egregore/application/.mypy_cache/3.12: copyreg.data.json
+
+== scripts list diff ==
+
+== tests path list diff (maxdepth 2) ==
+4d3
+< tests/anchorum/__pycache__
+19d17
+< tests/application/.mypy_cache
+48d45
+< tests/domain/__pycache__
+63d59
+< tests/dossiers/__pycache__
+65d60
+< tests/ems/__pycache__
+73d67
+< tests/factory/__pycache__
+86d79
+< tests/governance/__pycache__
+89d81
+< tests/helpers/__pycache__
+94d85
+< tests/http_api/__pycache__
+99d89
+< tests/http/__pycache__
+120d109
+< tests/__init__.py
+122d110
+< tests/integration/__pycache__
+135a124
+> tests/.mypy_cache/missing_stubs
+137d125
+< tests/pipeline/__pycache__
+143d130
+< tests/powertrain/__pycache__
+148,242c135,137
+< tests/__pycache__/__init__.cpython-312.pyc
+< tests/__pycache__/test_agent_artifact_accessor.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_agent_counsel.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_agent_dossier.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_agent_strategist.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_anchorum_adapter.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_anchorum_client.cpython-312-pytest-9.1.1.pyc
+< tests/__pycache__/test_anchorum_http.cpython-312.pyc
+< tests/__pycache__/test_anchorum_http.cpython-312-pytest-9.1.1.pyc
+
+== ui_text/timeline in MEDIA? ==
+ls: cannot access '/media/kark/EGREGORE/egregore/entity_timeline.py': No such file or directory
+ls: cannot access '/media/kark/EGREGORE/egregore/timeline_kernel.py': No such file or directory
+-rwxr-xr-x 1 kark kark 3407 Aug 14 04:01 /media/kark/EGREGORE/egregore/ui_text.py
+DONE

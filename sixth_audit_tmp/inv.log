@@ -1,0 +1,597 @@
+=== TOP LEVEL H ===
+add_tool_calling.sh
+add_tool_middleware_final.sh
+add_tool_middleware.sh
+add_tool_middleware_v2.sh
+_agent_probe.txt
+.agents
+agents
+AGENTS.md
+.aider.tags.cache.v4
+anchorum
+anchorum_desktop.py
+ANCHORUM_QUICKSTART.md
+ANCHORUM_reports
+argparse
+ask
+asyncio
+atgca
+audit_cfca
+audit_consolidate.log
+audit_egregore.log
+audit_egregore.py
+audit_egregore.sh
+audit_environment.log
+audit_filesystem.log
+audit_filesystem.py
+audit_ollama.py
+audit_probe.txt
+audit_suite
+backups
+bcf_fixed.py
+bcf_minimal.py
+bcf_pioneer1_real.py
+blackstar-icon.png
+build
+cells
+certs
+CHANGELOG.md
+chat_2026_08_20_18_43_46.md
+compose.debug.yaml
+compose.yaml
+config
+consent_ledger.jsonl
+Consolidated Signatures .py
+copy
+data
+deploy
+deploy_dt_tu_capacity.sh
+DEPLOYMENT.md
+diag1.txt
+docker-compose.yml
+Dockerfile
+.dockerignore
+docs
+dossiers
+~egregore
+egregore_api.py
+egregore-chat-app.py
+# Egregore — Cline Sovereign Agent Deplo
+egregore_command_surface.html
+egregore console
+egregore_constellation.html
+egregorectl
+egregore-gui.py
+egregore_hardened.log
+egregore-icon.svg
+egregore_selx_audit.py
+email_ingest.py
+_ems_probe_result.json
+entity_timeline.py
+.env
+.env.blackstar-backup-20260722_102659
+exit
+.factory-root
+factory_tab.py
+fetched
+file_fetch.py
+freeze_fix.py
+front
+frontend
+GETTING_STARTED.md
+.git
+.github
+.gitignore
+globe_window.py
+hashlib
+hello
+Hello. I am ANCHORUM, your legal research assistant.
+honest_qav_audit.py
+.hypothesis
+icon.png
+inspect
+install_tool_middleware_final.sh
+Integration Notes & Questions.md
+intel
+intel.py
+json
+kimi_expert_loader.py
+kimi_pager.py
+kimi_resident.py
+launch.sh
+_legacy_archive
+_legacy_archive_20260814_011422
+.library
+LICENSE
+Loading
+logging
+logs
+Makefile
+meta
+MOLSON-2026_report.json
+MOLSON-2026_report.jsontimeline
+MOLSON-2026timeline_report.json
+.mypy_cache
+nail.db
+nail.db-shm
+nail.db-wal
+nail_egregore.py
+nail.py
+node-blackstar-kind-control-plane.yaml
+os
+package.json
+package-lock.json
+patch_bootstrap.py
+patch_tool_calling_final.sh
+patch_tool_calling_final_v2.sh
+patch_tool_calling_final_v3.sh
+patch_tool_calling_fixed.sh
+patch_tool_calling_optimal.sh
+patch_tool_calling.sh
+payload
+.pids
+pioneer1_capacity.json
+pioneer1_profile.json
+podman-compose.yml
+probe_pioneer1.py
+prod-venv
+project_info__10.md
+project_info__11.md
+project_info__12.md
+project_info__13.md
+project_info__14.md
+project_info__1.md
+project_info__2.md
+project_info__3.md
+project_info__4.md
+project_info__5.md
+project_info__6.md
+project_info__7.md
+project_info__8.md
+project_info__9.md
+psutil
+__pycache__
+pyproject.toml
+.pytest_cache
+python - <<'PYEOF'.md
+rag
+re
+README.md
+report
+requirements-dev.txt
+requirements-selx.txt
+requirements.txt
+.ruff_cache
+run.bin
+run.build
+run_dashboard.py
+run.dist
+run.onefile-build
+~run.py
+run.py
+sandbox_outputs
+schemas
+scripts
+secrets
+.secrets_backup_20260618_210954
+signal
+signoff_adrs.py
+Single-Expert
+.sixth
+spec
+sqlite3
+src
+start_dashboard.sh
+start_server.sh
+static
+strategize
+strategize.py
+stress_test.py
+structural_audit_engine.py
+structural_audit.py
+test_layer_forward.py
+test_moe_forward.py
+tests
+test_simplified_forward.py
+The Adapter.py
+time
+timeline .json
+timeline_kernel.py
+tmp
+tools
+traceback
+traint to events table and update governance_log result check
+ui_text.py
+.update_log
+urllib.error
+urllib.request
+uuid
+uvicorn
+.venv
+venv
+.venv-local
+.vscode
+workspace.db
+
+=== TOP LEVEL M ===
+0
+.admin_key.txt
+agent_audit.jsonl
+.agents
+agents
+AGENTS.md
+.aider.tags.cache.v4
+anchorum
+anchorum_desktop.py
+anchorum_kimi.py
+ANCHORUM_QUICKSTART.md
+ANCHORUM_reports
+argparse
+asyncio
+atgca
+audit_cfca
+audit_consolidate.log
+audit_egregore.log
+audit_egregore.py
+audit_environment.log
+audit_filesystem.log
+audit_filesystem.py
+audit_ollama.py
+audit_suite
+bcf_fixed.py
+bcf_minimal.py
+bcf_pioneer1_real.py
+blackstar-icon.png
+build
+cells
+certs
+CHANGELOG.md
+cline-config
+cline-local.json
+config
+consent_ledger.jsonl
+Consolidated Signatures .py
+copy
+core_proxy.py
+core_stub.py
+data
+deploy
+deploy_dt_tu_capacity.sh
+DEPLOYMENT.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+docs
+dossiers
+~egregore
+Egregore
+egregore_api.log
+egregore_api.py.bak
+egregore-chat-app.py
+egregore-chat-app.py.original
+egregore_command_surface.html
+egregore console
+egregore_constellation.html
+egregorectl
+egregore-gui.py
+egregore_hardened.log
+egregore-icon.svg
+EgregoreLauncher.sh
+egregore_launch.log
+egregore_selx_audit.py
+email_ingest.py
+.env
+.env.blackstar-backup-20260722_102659
+.env.example
+Eventlog.tsx
+extract_phase0_info.sh
+.factory-root
+factory_tab.py
+fetched
+file_fetch.py
+freeze_fix.py
+front
+frontend
+Gate2.1_report.txt
+Gate2_report.txt
+generate_keys.py
+GETTING_STARTED.md
+.git
+.github
+.gitignore
+globe_window.py
+hashlib
+hmac
+honest_qav_audit.py
+.hypothesis
+icon.png
+inspect
+Integration Notes & Questions.md
+javascrip
+javasript
+json
+kimi_expert_loader.py
+kimi_host.py
+kimi_pager.py
+kimi_resident.py
+launch.sh
+_legacy_archive
+_legacy_archive_20260814_011422
+.library
+LICENSE
+Loading
+logging
+.logs
+logs
+Makefile
+meta
+models
+MOLSON-2026_report.json
+MOLSON-2026_report.jsontimeline
+MOLSON-2026timeline_report.json
+mycoder_server.log
+.mypy_cache
+nail.db
+nail.db-shm
+nail.db-wal
+nail_egregore.py
+nail.py
+nats
+nats_full_pulse.py
+nats_minimal_pulse.py
+nats-venv
+.node_key.txt
+os
+package.json
+package-lock.json
+.parse_result.txt
+payload
+phase0_output.txt
+.pids
+pioneer1_capacity.json
+pioneer1_profile.json
+platform
+podman-compose.yml
+probe_pioneer1.py
+prod-venv
+project_info__10.md
+project_info__1.md
+project_info__2.md
+project_info__3.md
+project_info__4.md
+project_info__5.md
+project_info__6.md
+project_info__7.md
+project_info__8.md
+project_info__9.md
+psutil
+__pycache__
+pyproject.toml
+.pytest_cache
+.pytest_kimi.txt
+rag
+re
+README.md
+report
+requirements-dev.txt
+requirements-selx.txt
+requirements.txt
+.ruff_cache
+run.bin
+run.build
+run_dashboard.py
+run.dist
+run.onefile-build
+~run.py
+run.py
+sandbox_outputs
+schemas
+scripts
+secrets
+.secrets_backup_20260618_210954
+serve_mycoder.py
+.server_secret.txt
+signoff_adrs.py
+simple_proxy.py
+Single-Expert
+.sixth
+spec
+sqlite3
+src
+Star.sh
+start_dashboard.sh
+start_server.sh
+Start.sh
+static
+store.ts
+stress_test.py
+structural_audit_engine.py
+structural_audit.py
+stub_ems.py
+sys
+test_layer_forward.py
+test_moe_forward.py
+tests
+test_simplified_forward.py
+The Adapter.py
+time
+timeline .json
+tmp
+tools
+traceback
+traint to events table and update governance_log result check
+trust_router.py
+Trust & Safety Router
+ui_text.py
+.update_log
+urllib.error
+urllib.request
+.venv
+venv
+.venv-local
+.vscode
+workspace.db
+
+=== DIFF OF TOP-LEVEL NAMES (H vs M) ===
+1,5c1,3
+< add_tool_calling.sh
+< add_tool_middleware_final.sh
+< add_tool_middleware.sh
+< add_tool_middleware_v2.sh
+< _agent_probe.txt
+---
+> 0
+> .admin_key.txt
+> agent_audit.jsonl
+11a10
+> anchorum_kimi.py
+15d13
+< ask
+22d19
+< audit_egregore.sh
+27d23
+< audit_probe.txt
+29d24
+< backups
+38,40c33,34
+< chat_2026_08_20_18_43_46.md
+< compose.debug.yaml
+< compose.yaml
+---
+> cline-config
+> cline-local.json
+44a39,40
+> core_proxy.py
+> core_stub.py
+49d44
+< diag1.txt
+56c51,53
+< egregore_api.py
+---
+> Egregore
+> egregore_api.log
+> egregore_api.py.bak
+58c55
+< # Egregore — Cline Sovereign Agent Deplo
+---
+> egregore-chat-app.py.original
+65a63,64
+> EgregoreLauncher.sh
+> egregore_launch.log
+68,69d66
+< _ems_probe_result.json
+< entity_timeline.py
+72c69,71
+< exit
+---
+> .env.example
+> Eventlog.tsx
+> extract_phase0_info.sh
+79a79,81
+> Gate2.1_report.txt
+> Gate2_report.txt
+> generate_keys.py
+86,87c88
+< hello
+< Hello. I am ANCHORUM, your legal research assistant.
+---
+> hmac
+92d92
+< install_tool_middleware_final.sh
+94,95c94,95
+< intel
+< intel.py
+---
+> javascrip
+> javasript
+97a98
+> kimi_host.py
+106a108
+> .logs
+109a112
+> models
+112a116
+> mycoder_server.log
+119c123,127
+< node-blackstar-kind-control-plane.yaml
+---
+> nats
+> nats_full_pulse.py
+> nats_minimal_pulse.py
+> nats-venv
+> .node_key.txt
+123,129c131
+< patch_bootstrap.py
+< patch_tool_calling_final.sh
+< patch_tool_calling_final_v2.sh
+< patch_tool_calling_final_v3.sh
+< patch_tool_calling_fixed.sh
+< patch_tool_calling_optimal.sh
+< patch_tool_calling.sh
+---
+> .parse_result.txt
+130a133
+> phase0_output.txt
+133a137
+> platform
+138,141d141
+< project_info__11.md
+< project_info__12.md
+< project_info__13.md
+< project_info__14.md
+155c155
+< python - <<'PYEOF'.md
+---
+> .pytest_kimi.txt
+176c176,177
+< signal
+---
+> serve_mycoder.py
+> .server_secret.txt
+177a179
+> simple_proxy.py
+182a185
+> Star.sh
+184a188
+> Start.sh
+186,187c190
+< strategize
+< strategize.py
+---
+> store.ts
+190a194,195
+> stub_ems.py
+> sys
+198d202
+< timeline_kernel.py
+202a207,208
+> trust_router.py
+> Trust & Safety Router
+207,208d212
+< uuid
+< uvicorn
+
+=== SYMLINKS H ===
+/home/kark/egregore -> /mnt/blackstar/vol-hdd-a/home_data_blackstar/egregore
+
+=== GIT H ===
+e8382fa9e5a96116de3f4f24d187b87ffc31b09a|2026-09-16 11:56:28 -0400|chore(gitignore): ignore editor backups, probe markers, python caches
+
+=== GIT M ===
+6951b2b9fc33830c92305cb2ece1696f6470b238|2026-08-14 20:38:12 -0400|Remove archived legacy orphan modules
+M  .agents/prompts/anchorum_forensic_audit.md
+M  .agents/prompts/elite_self_study_standard.md
+M  .agents/skills/cloudflare/SKILL.md
+M  .agents/skills/elite_self_study/SKILL.md
+M  .env.blackstar-backup-20260722_102659
+A  .env.example
+M  .factory-root
+M  .github/workflows/ci.yml
+M  .gitignore
+M  .library/halliday_protocols_training_ready.md
+M  .library/lookup_pairing.py
+M  .library/primary_pairings_biology_campbell.md
+M  .library/primary_pairings_chemistry_mcmurry.md
+M  .library/primary_pairings_physics_griffiths_quantum_mechanics.md
+M  .library/primary_pairings_physics_halliday_resnick_walker.md
+DONE2

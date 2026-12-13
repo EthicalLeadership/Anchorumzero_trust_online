@@ -1,0 +1,164 @@
+== sizes (may take a while) ==
+0	/home/kark/egregore
+80G	/media/kark/EGREGORE/egregore
+14G	/home/kark/egregore/.venv
+11G	/media/kark/EGREGORE/egregore/.venv
+
+== py file counts (excl venvs/node_modules) ==
+H: 0
+M: 1318
+
+== key file presence ==
+ui_text.py                 H:Y M:Y
+entity_timeline.py         H:Y M:-
+timeline_kernel.py         H:Y M:-
+anchorum_desktop.py        H:Y M:Y
+trust_router.py            H:- M:Y
+core_proxy.py              H:- M:Y
+core_stub.py               H:- M:Y
+kimi_host.py               H:- M:Y
+serve_mycoder.py           H:- M:Y
+simple_proxy.py            H:- M:Y
+stub_ems.py                H:- M:Y
+egregore-chat-app.py       H:Y M:Y
+anchorum_kimi.py           H:- M:Y
+
+== src diff (q) ==
+Only in /home/kark/egregore/src/anchorum/forensic/core/cli: __pycache__
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: fused_manifest_compiler.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/hidden_layer_detection.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/hidden_layer_detection.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/__init__.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: integrity_attestation.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/metadata_extraction.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/metadata_extraction.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: ocr_confidence.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/office_deep_revision.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/office_deep_revision.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_document.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_document.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: pdf_liberation.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_obstruction.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_obstruction.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_pharos_engine.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/document/__pycache__/pdf_pharos_engine.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: signature_pharos.cpython-312.pyc
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: steganography_detector.cpython-312.pyc
+Only in /home/kark/egregore/src/anchorum/forensic/core/document/__pycache__: vault_adapter.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/extraction/__pycache__/bridge.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/extraction/__pycache__/bridge.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/extraction/__pycache__/email.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/extraction/__pycache__/email.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/extraction/__pycache__/image.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/extraction/__pycache__/image.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/extraction/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/extraction/__pycache__/__init__.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/extraction/__pycache__/pdf.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/extraction/__pycache__/pdf.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/audio_transcription.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/audio_transcription.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/batch_runner.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/batch_runner.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/canonicalization.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/canonicalization.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/egregore_client.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/egregore_client.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/ingestion.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/ingestion.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/__init__.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/__pycache__: manifest.cpython-312.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/ooxml_extractor.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/ooxml_extractor.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/paths.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/paths.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/provenance.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/provenance.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/shell.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/shell.cpython-312.pyc differ
+Only in /home/kark/egregore/src/anchorum/forensic/core/__pycache__: timeline_fusion.cpython-312.pyc
+Only in /home/kark/egregore/src/anchorum/forensic/core/__pycache__: types.cpython-310.pyc
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/types.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/types.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/core/__pycache__/validation.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/core/__pycache__/validation.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/forensic/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/forensic/__pycache__/__init__.cpython-312.pyc differ
+Files /home/kark/egregore/src/anchorum/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/anchorum/__pycache__/__init__.cpython-312.pyc differ
+Only in /home/kark/egregore/src/asds/application: .mypy_cache
+Files /home/kark/egregore/src/asds/application/__pycache__/anchorum_adapter.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/application/__pycache__/anchorum_adapter.cpython-312.pyc differ
+Files /home/kark/egregore/src/asds/application/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/application/__pycache__/__init__.cpython-312.pyc differ
+Files /home/kark/egregore/src/asds/application/__pycache__/utils.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/application/__pycache__/utils.cpython-312.pyc differ
+Only in /home/kark/egregore/src/asds/domain: .mypy_cache
+Files /home/kark/egregore/src/asds/domain/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/domain/__pycache__/__init__.cpython-312.pyc differ
+Files /home/kark/egregore/src/asds/domain/__pycache__/models.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/domain/__pycache__/models.cpython-312.pyc differ
+Files /home/kark/egregore/src/asds/domain/__pycache__/ports.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/domain/__pycache__/ports.cpython-312.pyc differ
+Files /home/kark/egregore/src/asds/__pycache__/__init__.cpython-312.pyc and /media/kark/EGREGORE/egregore/src/asds/__pycache__/__init__.cpython-312.pyc differ
+Only in /media/kark/EGREGORE/egregore/src/egregore/aegis_hive: .mypy_cache
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools.data.json
+Only in /home/kark/egregore/src/egregore/application/agents/.mypy_cache/3.12/egregore: tools.meta.json
+
+== scripts diff (q) ==
+
+== tests diff (q, top) ==
+Only in /home/kark/egregore/tests/anchorum/forensic/core/extraction: __pycache__
+Only in /home/kark/egregore/tests/anchorum/forensic/core: __pycache__
+Only in /home/kark/egregore/tests/anchorum/forensic: __pycache__
+Only in /home/kark/egregore/tests/anchorum: __pycache__
+Only in /home/kark/egregore/tests/application: .mypy_cache
+Only in /media/kark/EGREGORE/egregore/tests/application/__pycache__: test_admission_controller.cpython-312-pytest-9.0.3.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_admission_controller.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_agent_registry.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_agent_runner.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_block_signing.cpython-312-pytest-9.1.1.pyc
+Only in /media/kark/EGREGORE/egregore/tests/application/__pycache__: test_capacity_orchestrator.cpython-312-pytest-9.0.3.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_capacity_orchestrator.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_chat_inference_orchestrator.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_chat_interpreter.cpython-312.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_chat_interpreter.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_code_factory.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_custody_log.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_evidence_package.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_execution_guard.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_governance_dsl.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_guarded_integration.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_inference_service.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_job_router.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_job_router_scheduler_adapter.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_model_selector.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_node_registry.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_permissions.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_placement_policy.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_pressure_controller.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_scheduler.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_witness_service.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/application/__pycache__: test_work_tree.cpython-312-pytest-9.1.1.pyc
+Only in /home/kark/egregore/tests/domain: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-01: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-02: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-03: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-04: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-05: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-06: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-07: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-08: __pycache__
+Only in /home/kark/egregore/tests/dossiers/DOSS-09: __pycache__
+Only in /home/kark/egregore/tests/dossiers: __pycache__
+Only in /home/kark/egregore/tests/ems: __pycache__
+Only in /home/kark/egregore/tests/factory: __pycache__
+Only in /home/kark/egregore/tests/governance: __pycache__
+Only in /home/kark/egregore/tests/helpers: __pycache__
+Only in /home/kark/egregore/tests/http: __pycache__
+Only in /home/kark/egregore/tests/http_api: __pycache__
+Only in /home/kark/egregore/tests/infrastructure/distributed: __pycache__
+
+== secret-ish names per tree ==
+--- /home/kark/egregore
+.env
+.env.blackstar-backup-20260722_102659
+secrets
+.secrets_backup_20260618_210954
+  secrets/: api_key.hex cluster_kek.bin egregore.key signing_key.pem 
+--- /media/kark/EGREGORE/egregore
+.env
+.env.blackstar-backup-20260722_102659
+.env.example
+secrets
+.secrets_backup_20260618_210954
+.server_secret.txt
+  secrets/: admin_key.hex api_key.hex cluster_kek.bin egregore.key server_secret.hex signing_key.hex signing_key.pem 
+
+== local model assets ==
+1.1G	/media/kark/EGREGORE/egregore/models
+gguf
+
+== venv dirs per tree ==
+--- /home/kark/egregore
+/home/kark/egregore/prod-venv
+/home/kark/egregore/.venv
+/home/kark/egregore/venv
+/home/kark/egregore/.venv-local
+--- /media/kark/EGREGORE/egregore
+/media/kark/EGREGORE/egregore/nats-venv
+/media/kark/EGREGORE/egregore/prod-venv
+/media/kark/EGREGORE/egregore/.venv
+/media/kark/EGREGORE/egregore/venv
+/media/kark/EGREGORE/egregore/.venv-local
+DONE

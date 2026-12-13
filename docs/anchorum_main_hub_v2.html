@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCHORUM — Zero-Trust Document Intelligence</title>
+    <meta name="description" content="Deterministic document extraction for legal, cannabis, real estate, medical, engineering, insurance, and high-margin industries. Zero-trust audit trail. Quebec-built.">
+    <link rel="canonical" href="https://Anchorumzero-trust.com/">
+    <link rel="alternate" hreflang="fr-ca" href="https://Anchorumzero-trust.com/?lang=fr">
+    <link rel="alternate" hreflang="en-ca" href="https://Anchorumzero-trust.com/?lang=en">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f0f16' stroke='%231e1e2a' stroke-width='1'/%3E%3Cpath d='M32,6 L54,19 L54,45 L32,58 L10,45 L10,19 Z' fill='none' stroke='%2300d4aa' stroke-width='1' opacity='0.4'/%3E%3Cg transform='translate(32,34)' fill='%23e8e8f0'%3E%3Ccircle cx='0' cy='-18' r='5'/%3E%3Cpath d='M-4,-13 L-8,8 L-12,20 L0,22 L12,20 L8,8 L4,-13Z'/%3E%3Cpath d='M4,-10 L10,-22' stroke='%23e8e8f0' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M-4,-10 L-8,2' stroke='%23e8e8f0' stroke-width='2.5' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(42,12)'%3E%3Cline x1='-8' y1='0' x2='8' y2='0' stroke='%2300d4aa' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%2300d4aa'/%3E%3Cline x1='0' y1='0' x2='0' y2='-6' stroke='%2300d4aa' stroke-width='1.5'/%3E%3Cellipse cx='-8' cy='4' rx='5' ry='2' fill='%2300d4aa' opacity='0.9'/%3E%3Cellipse cx='8' cy='4' rx='5' ry='2' fill='%2300d4aa' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-primary: #07070b;
+            --bg-secondary: #0f0f16;
+            --bg-elevated: #181822;
+            --bg-card: #111118;
+            --border-subtle: #1e1e2a;
+            --border-accent: #2a2a3c;
+            --text-primary: #f0f0f5;
+            --text-secondary: #9898ac;
+            --text-muted: #5a5a70;
+            --accent-cyan: #00d4aa;
+            --accent-cyan-glow: rgba(0,212,170,0.12);
+            --accent-cyan-bright: rgba(0,212,170,0.25);
+            --accent-amber: #f0a000;
+            --accent-amber-glow: rgba(240,160,0,0.12);
+            --accent-red: #e05050;
+            --font-mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --radius: 10px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .fr { display: none; }
+        body[data-lang="fr"] .en { display: none; }
+        body[data-lang="fr"] .fr { display: block; }
+        body[data-lang="fr"] .fr-inline { display: inline; }
+        body[data-lang="fr"] .en-inline { display: none; }
+        .en-inline { display: inline; }
+        .fr-inline { display: none; }
+
+        /* Nav */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(7,7,11,0.88);
+            backdrop-filter: blur(16px) saturate(1.2);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px; padding: 0 24px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 18px; letter-spacing: -0.02em;
+            color: var(--text-primary); text-decoration: none;
+        }
+        .logo-icon { width: 28px; height: 28px; color: var(--accent-cyan); }
+        .logo span { opacity: 0.5; font-weight: 500; font-size: 13px; margin-left: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 500;
+            transition: color 0.2s; position: relative;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--accent-cyan); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .lang-toggle {
+            display: flex; gap: 3px; background: var(--bg-elevated);
+            padding: 3px; border-radius: 6px; border: 1px solid var(--border-subtle); margin-left: 16px;
+        }
+        .lang-toggle button {
+            background: transparent; border: none; color: var(--text-muted);
+            font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 4px;
+            cursor: pointer; transition: all 0.2s; font-family: var(--font-sans);
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .lang-toggle button.active {
+            background: var(--bg-card); color: var(--text-primary);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-primary); cursor: pointer; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 120px 24px 80px; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, var(--accent-cyan-glow) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, var(--accent-amber-glow) 0%, transparent 40%);
+            animation: pulse 12s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 0.3; } }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-cyan-glow); border: 1px solid rgba(0,212,170,0.25);
+            color: var(--accent-cyan); font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+            padding: 6px 16px; border-radius: 100px; margin-bottom: 28px; letter-spacing: 0.04em;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; background: var(--accent-cyan); border-radius: 50%; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 20px; }
+        .hero h1 .gradient { background: linear-gradient(135deg, var(--accent-cyan) 0%, #00a0ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: clamp(16px, 2.2vw, 20px); color: var(--text-secondary); max-width: 600px; margin: 0 auto 36px; line-height: 1.6; }
+        .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 600;
+            text-decoration: none; transition: all 0.25s; cursor: pointer; border: none; font-family: var(--font-sans);
+        }
+        .btn-primary { background: var(--accent-cyan); color: var(--bg-primary); box-shadow: 0 4px 20px rgba(0,212,170,0.25); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,170,0.35); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border-accent); }
+        .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* Trust Bar */
+        .trust-bar { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 20px 24px; }
+        .trust-bar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+        .trust-bar-inner span { display: flex; align-items: center; gap: 8px; }
+        .trust-bar-inner .check { color: var(--accent-cyan); font-weight: 700; }
+
+        /* Section */
+        .section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-label { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; }
+        .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+        .section-subtitle { color: var(--text-secondary); font-size: 17px; max-width: 600px; margin: 0 auto; }
+
+        /* Tier Labels */
+        .tier-header {
+            display: flex; align-items: center; gap: 16px; margin: 48px 0 24px;
+            font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted);
+        }
+        .tier-header::before, .tier-header::after {
+            content: ''; flex: 1; height: 1px; background: var(--border-subtle);
+        }
+        .tier-header.tier-1 { color: var(--accent-cyan); }
+        .tier-header.tier-1::before, .tier-header.tier-1::after { background: rgba(0,212,170,0.2); }
+
+        /* Vertical Cards */
+        .verticals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .v-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius); padding: 32px; transition: all 0.3s;
+            position: relative; overflow: hidden; text-decoration: none;
+            color: inherit; display: flex; flex-direction: column;
+        }
+        .v-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--accent-cyan); opacity: 0; transition: opacity 0.3s;
+        }
+        .v-card.tier-1::before { background: var(--accent-cyan); }
+        .v-card.tier-2::before { background: var(--accent-amber); }
+        .v-card:hover { border-color: var(--border-accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+        .v-card:hover::before { opacity: 1; }
+        .v-card .tier-badge {
+            position: absolute; top: 12px; right: 12px;
+            font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+            padding: 3px 8px; border-radius: 4px; letter-spacing: 0.06em;
+        }
+        .v-card .tier-badge.priority {
+            background: var(--accent-cyan-glow); color: var(--accent-cyan); border: 1px solid rgba(0,212,170,0.2);
+        }
+        .v-card .tier-badge.pipeline {
+            background: var(--accent-amber-glow); color: var(--accent-amber); border: 1px solid rgba(240,160,0,0.2);
+        }
+        .v-card .v-icon { width: 44px; height: 44px; margin-bottom: 20px; color: var(--accent-cyan); background: var(--accent-cyan-glow); padding: 10px; border-radius: 10px; }
+        .v-card .v-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+        .v-card .v-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; flex-grow: 1; margin-bottom: 20px; }
+        .v-card .v-meta {
+            display: flex; align-items: center; justify-content: space-between;
+            font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle); padding-top: 16px;
+        }
+        .v-card .v-link { color: var(--accent-cyan); font-weight: 600; display: flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+        .v-card:hover .v-link { gap: 8px; }
+
+        /* Steps */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 40px; }
+        .step { text-align: center; padding: 32px 24px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); position: relative; }
+        .step-num { font-family: var(--font-mono); font-size: 36px; font-weight: 800; color: var(--accent-cyan); opacity: 0.3; line-height: 1; margin-bottom: 16px; }
+        .step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .step-desc { font-size: 14px; color: var(--text-secondary); }
+
+        /* Pricing */
+        .pricing-section { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+        .pricing-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 48px; text-align: center; max-width: 500px; margin: 0 auto; position: relative; overflow: hidden; }
+        .pricing-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber)); }
+        .price { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 16px 0; }
+        .price span { font-size: 18px; color: var(--text-muted); font-weight: 500; }
+        .price-note { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+
+        /* Footer */
+        .footer { background: var(--bg-primary); border-top: 1px solid var(--border-subtle); padding: 60px 24px 40px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .footer-brand svg { width: 20px; height: 20px; color: var(--accent-cyan); }
+        .footer-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-width: 280px; }
+        .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 16px; }
+        .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 14px; padding: 4px 0; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--accent-cyan); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); flex-wrap: wrap; gap: 12px; }
+
+        @media (max-width: 900px) {
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        @media (max-width: 600px) {
+            .footer-inner { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; justify-content: center; }
+            .trust-bar-inner { gap: 16px; }
+            .tier-header { font-size: 11px; }
+        }
+    </style>
+</head>
+<body data-lang="en">
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+                ANCHORUM <span>ZERO-TRUST</span>
+            </a>
+            <div class="nav-links">
+                <a href="#verticals"><span class="en-inline">Verticals</span><span class="fr-inline">Verticaux</span></a>
+                <a href="#how"><span class="en-inline">How It Works</span><span class="fr-inline">Comment Ça Marche</span></a>
+                <a href="#pricing"><span class="en-inline">Pricing</span><span class="fr-inline">Tarification</span></a>
+                <a href="/contact">Contact</a>
+                <div class="lang-toggle">
+                    <button class="active" onclick="setLang('en')">EN</button>
+                    <button onclick="setLang('fr')">FR</button>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                <span class="en-inline">CBI-0 GOVERNED • DETERMINISTIC AUDIT TRAIL</span>
+                <span class="fr-inline">GOVERNANCE CBI-0 • PISTE D'AUDIT DÉTERMINISTE</span>
+            </div>
+            <h1>
+                <span class="en-inline">Zero-Trust Document Intelligence for <span class="gradient">High-Return Industries</span></span>
+                <span class="fr-inline">Renseignement Documentaire Zero-Trust pour <span class="gradient">Industries à Haut Rendement</span></span>
+            </h1>
+            <p>
+                <span class="en-inline">Drop your dossiers. We extract names, dates, obligations, and risks — with a cryptographically anchored audit trail that regulators, insurers, and auditors trust. Built for industries where discretion is profit.</span>
+                <span class="fr-inline">Déposez vos dossiers. Nous extrayons noms, dates, obligations et risques — avec une piste d'audit cryptographiquement ancrée que les régulateurs, assureurs et auditeurs font confiance. Construit pour les industries où la discrétion est profit.</span>
+            </p>
+            <div class="hero-cta">
+                <a href="#verticals" class="btn btn-primary">
+                    <span class="en-inline">Choose Your Sector</span><span class="fr-inline">Choisir Votre Secteur</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#how" class="btn btn-secondary">
+                    <span class="en-inline">See How It Works</span><span class="fr-inline">Voir Comment Ça Marche</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <span><span class="check">✓</span> <span class="en-inline">Quebec CCQ Compliant</span><span class="fr-inline">Conforme CCQ Québec</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">RBQ Documentation Standards</span><span class="fr-inline">Normes Documentation RBQ</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Barreau-Style 36-Control Audit</span><span class="fr-inline">Audit 36-Contrôles Style Barreau</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Deterministic Replay</span><span class="fr-inline">Replay Déterministe</span></span>
+            <span><span class="check">✓</span> <span class="en-inline">Ed25519 Cryptographic Anchors</span><span class="fr-inline">Ancres Cryptographiques Ed25519</span></span>
+        </div>
+    </div>
+
+    <!-- VERTICALS -->
+    <section class="section" id="verticals">
+        <div class="section-header">
+            <div class="section-label">
+                <span class="en-inline">Sector Gateways</span><span class="fr-inline">Passerelles Sectorielles</span>
+            </div>
+            <h2 class="section-title">
+                <span class="en-inline">One Platform. Every High-Return Vertical.</span>
+                <span class="fr-inline">Une Plateforme. Chaque Vertical à Haut Rendement.</span>
+            </h2>
+            <p class="section-subtitle">
+                <span class="en-inline">Ranked by activity volume, profit margin, and discretion. Each vertical runs on the same zero-trust backbone, but speaks the language of your industry. No mixed messaging. Pure precision.</span>
+                <span class="fr-inline">Classés par volume d'activité, marge bénéficiaire et discrétion. Chaque vertical fonctionne sur le même backbone zero-trust, mais parle la langue de votre industrie. Pas de message mixte. Pure précision.</span>
+            </p>
+        </div>
+
+        <!-- TIER 1: LAUNCH NOW -->
+        <div class="tier-header tier-1">
+            <span class="en-inline">★ Tier 1 — Launch Priority</span>
+            <span class="fr-inline">★ Tier 1 — Priorité de Lancement</span>
+        </div>
+        <div class="verticals-grid">
+
+            <!-- Cannabis -->
+            <a href="/services/cannabis/" class="v-card tier-1">
+                <div class="tier-badge priority">TIER 1</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C7 2 3 6 3 11c0 3 2 5 4 7l5 4 5-4c2-2 4-4 4-7 0-5-4-9-9-9z"/>
+                    <path d="M12 6v10"/><path d="M8 10h8"/><path d="M9 14h6"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Cannabis — Dispensaries & Growers</span>
+                    <span class="fr-inline">Cannabis — Dispensaires & Producteurs</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">License renewals, seed-to-sale manifests, tax reconciliation, employee background screening. Maximum compliance terror = maximum willingness to pay quietly.</span>
+                    <span class="fr-inline">Renouvellements de licence, manifests seed-to-sale, reconciliation fiscale, verification d'antecedents employes. Terreur de conformite maximale = volonte de payer silencieusement maximale.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-CANN</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Real Estate -->
+            <a href="/services/immobilier/" class="v-card tier-1">
+                <div class="tier-badge priority">TIER 1</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/>
+                    <path d="M10 9h4"/><path d="M10 13h4"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Real Estate & Property Management</span>
+                    <span class="fr-inline">Immobilier & Gestion de Propriétés</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Lease agreements, strata dispute docs, eviction files, zoning compliance, inspection reports. Every turnover = one dossier. High churn = high recurring revenue.</span>
+                    <span class="fr-inline">Baux, documents de conflit de copropriete, dossiers d'eviction, conformite zonage, rapports d'inspection. Chaque rotation = un dossier. Rotation elevee = revenu recurrent eleve.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-REAL</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Medical -->
+            <a href="/services/medical/" class="v-card tier-1">
+                <div class="tier-badge priority">TIER 1</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    <path d="M12 3v18" opacity="0"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Medical & Dental Clinics</span>
+                    <span class="fr-inline">Cliniques Médicales & Dentaires</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Insurance claim extraction, patient intake audits, billing code reconciliation, credentialing files. One missed document = denied claim = lost revenue.</span>
+                    <span class="fr-inline">Extraction de reclamations d'assurance, audits d'admission patient, reconciliation de codes de facturation, dossiers d'acreditation. Un document manque = reclamation refusee = revenu perdu.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-MED</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+
+        <!-- TIER 2: PIPELINE -->
+        <div class="tier-header">
+            <span class="en-inline">Tier 2 — Active Pipeline</span>
+            <span class="fr-inline">Tier 2 — Pipeline Actif</span>
+        </div>
+        <div class="verticals-grid">
+
+            <!-- Transportation -->
+            <a href="/services/transport/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13" rx="2"/>
+                    <path d="M16 8h4l3 3v5h-7V8z"/>
+                    <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Transportation & Fleet</span>
+                    <span class="fr-inline">Transport & Flotte</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Driver qualification files, DOT/MTQ compliance, accident reports, customs declarations, maintenance records. Mandatory by law. Penalty = shutdown.</span>
+                    <span class="fr-inline">Dossiers de qualification chauffeur, conformite DOT/MTQ, rapports d'accident, declarations douanieres, registres d'entretien. Obligatoire par loi. Penalite = fermeture.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-TRANS</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Hospitality -->
+            <a href="/services/horeca/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 22h20"/><path d="M4 22V8l8-4 8 4v14"/>
+                    <path d="M9 22v-5h6v5"/><path d="M10 9h4"/><circle cx="12" cy="4" r="1"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Bars, Nightlife & Restaurants</span>
+                    <span class="fr-inline">Bars, Vie Nocturne & Restaurants</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Liquor licensing, health inspection responses, incident reports, RSA certifications, insurance claims. High turnover, high incident rate, high liability.</span>
+                    <span class="fr-inline">Licences de liquor, reponses d'inspection sanitaire, rapports d'incident, certifications RSA, reclamations d'assurance. Rotation elevee, taux d'incident eleve, responsabilite elevee.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-HOSP</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Auto Body -->
+            <a href="/services/auto/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2L4 8v12h16V8L14 2z"/><path d="M14 2v6"/><path d="M4 8h16"/>
+                    <path d="M8 14h8"/><path d="M8 18h8"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Auto Body & Collision Repair</span>
+                    <span class="fr-inline">Carrosserie & Réparation Collision</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Repair estimates, insurance supplements, parts traceability, warranty claims, lien sale notices. Every repair = document war with the insurer.</span>
+                    <span class="fr-inline">Devis de reparation, supplements d'assurance, tracabilite de pieces, reclamations de garantie, avis de vente avec hypotheque. Chaque reparation = guerre documentaire avec l'assureur.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-AUTO</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Security -->
+            <a href="/services/securite/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Security Firms & Guard Services</span>
+                    <span class="fr-inline">Firmes de Sécurité & Services de Gardes</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Guard license renewals, incident logs, bonding documentation, client contracts, training records. Paranoid by nature. Boring but steady = low competition.</span>
+                    <span class="fr-inline">Renouvellements de licence de garde, journaux d'incident, documentation de cautionnement, contrats clients, registres de formation. Paranoiaque par nature. Ennuyeux mais stable = faible concurrence.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-SEC</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Mortgage -->
+            <a href="/services/hypotheque/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                    <path d="M12 12v10"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Mortgage Brokers & Private Lenders</span>
+                    <span class="fr-inline">Courtiers Hypothécaires & Prêteurs Privés</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">KYC verification, foreclosure files, loan document audits, title searches, compliance reports. High value per file. Financial privacy = sacred. Maximum discretion.</span>
+                    <span class="fr-inline">Verification KYC, dossiers de forclusion, audits de documents de pret, recherches de titre, rapports de conformite. Valeur elevee par fichier. Confidentialite financiere = sacree. Discrétion maximale.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-MORT</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Engineering (existing) -->
+            <a href="/services/ingenierie-et-construction/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20h20"/><path d="M5 20v-8l7-7 7 7v8"/>
+                    <path d="M9 20v-5h6v5"/><path d="M10 8h4"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Engineering & Construction</span>
+                    <span class="fr-inline">Ingénierie & Construction</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Permit documentation audits, subcontractor verification, construction lien analysis, progress claim reconciliation. For general contractors and builders.</span>
+                    <span class="fr-inline">Audits de documentation de permis, verification de sous-traitants, analyse d'hypotheques legales de construction, reconciliation de reclamations de progres. Pour entrepreneurs generaux et constructeurs.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-ENG</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Legal (existing) -->
+            <a href="/services/legal/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Legal & Litigation</span>
+                    <span class="fr-inline">Juridique & Litige</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Contract review, disclosure pack analysis, authority-chain tracing, and compliance audit extraction for law firms and in-house counsel.</span>
+                    <span class="fr-inline">Revision contractuelle, analyse de paquets de divulgation, tracage de chaine d'autorite et extraction d'audit de conformite pour cabinets et conseils internes.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-LEGAL</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Insurance (existing) -->
+            <a href="/services/insurance/" class="v-card tier-2">
+                <div class="tier-badge pipeline">TIER 2</div>
+                <svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M8 11.5l3 3 5-5"/>
+                </svg>
+                <div class="v-title">
+                    <span class="en-inline">Insurance & Claims</span>
+                    <span class="fr-inline">Assurance & Réclamations</span>
+                </div>
+                <div class="v-desc">
+                    <span class="en-inline">Automated claim dossier extraction, injury report parsing, policy obligation mapping, and fraud-pattern flagging with full provenance.</span>
+                    <span class="fr-inline">Extraction automatisée de dossiers de reclamation, analyse de rapports de blessure, cartographie des obligations policées et signalement de motifs de fraude avec provenance complete.</span>
+                </div>
+                <div class="v-meta">
+                    <span class="tag-inline">WU-INSURE</span>
+                    <span class="v-link">
+                        <span class="en-inline">Enter</span><span class="fr-inline">Entrer</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how" style="background:var(--bg-secondary);margin:0;padding:100px 24px;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);">
+        <div style="max-width:1200px;margin:0 auto;">
+            <div class="section-header">
+                <div class="section-label"><span class="en-inline">Process</span><span class="fr-inline">Processus</span></div>
+                <h2 class="section-title"><span class="en-inline">Four Steps. Full Provenance.</span><span class="fr-inline">Quatre Étapes. Provenance Complète.</span></h2>
+                <p class="section-subtitle">
+                    <span class="en-inline">Every document processed through ANCHORUM carries a cryptographic anchor. Replayable. Auditable. Court-ready.</span>
+                    <span class="fr-inline">Chaque document traité par ANCHORUM porte une ancre cryptographique. Rejouable. Auditable. Prêt pour tribunal.</span>
+                </p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-title"><span class="en-inline">Drop Dossiers</span><span class="fr-inline">Déposer Dossiers</span></div>
+                    <div class="step-desc">
+                        <span class="en-inline">Upload up to 10 documents per batch. PDF, DOCX, scanned images. Drag and drop or API ingress.</span>
+                        <span class="fr-inline">Téléversez jusqu'à 10 documents par lot. PDF, DOCX, images scannées. Glisser-déposer ou ingress API.</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-title"><span class="en-inline">BlackStar Extraction</span><span class="fr-inline">Extraction BlackStar</span></div>
+                    <div class="step-desc">
+                        <span class="en-inline">Deterministic pipeline extracts names, dates, obligations, risks. Zero hallucination. CBI-0 governed.</span>
+                        <span class="fr-inline">Pipeline déterministe extrait noms, dates, obligations, risques. Zéro hallucination. Gouverné CBI-0.</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-title"><span class="en-inline">Anchor & Sign</span><span class="fr-inline">Ancrer & Signer</span></div>
+                    <div class="step-desc">
+                        <span class="en-inline">Ed25519 cryptographic signature applied. .zarc provenance file generated. Timestamp_ns locked.</span>
+                        <span class="fr-inline">Signature cryptographique Ed25519 appliquée. Fichier de provenance .zarc généré. Timestamp_ns verrouillé.</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <div class="step-title"><span class="en-inline">Deliver & Replay</span><span class="fr-inline">Livrer & Rejouer</span></div>
+                    <div class="step-desc">
+                        <span class="en-inline">Clean structured output delivered in 24h. Full replay possible at any time for audit or litigation.</span>
+                        <span class="fr-inline">Sortie structurée propre livrée en 24h. Rejeu complet possible à tout moment pour audit ou litige.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-header">
+            <div class="section-label"><span class="en-inline">Pricing</span><span class="fr-inline">Tarification</span></div>
+            <h2 class="section-title"><span class="en-inline">Flat Rate. No Surprises.</span><span class="fr-inline">Forfait. Pas de Surprises.</span></h2>
+            <p class="section-subtitle">
+                <span class="en-inline">Every vertical uses the same transparent pricing. Scale when you're ready. Enterprise API ingress available for high-volume sectors.</span>
+                <span class="fr-inline">Chaque vertical utilise la même tarification transparente. Scalez quand vous êtes prêt. Ingress API entreprise disponible pour secteurs à haut volume.</span>
+            </p>
+        </div>
+        <div class="pricing-card">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">
+                <span class="en-inline">Standard Batch — All Verticals</span>
+                <span class="fr-inline">Lot Standard — Tous Verticaux</span>
+            </div>
+            <div class="price">$35 <span>CAD</span></div>
+            <div class="price-note">
+                <span class="en-inline">Up to 10 documents • 24-hour delivery • Deterministic audit trail included • Same price across Cannabis, Real Estate, Medical, Engineering, and all sectors</span>
+                <span class="fr-inline">Jusqu'à 10 documents • Livraison 24h • Piste d'audit déterministe incluse • Même prix pour Cannabis, Immobilier, Médical, Ingénierie et tous les secteurs</span>
+            </div>
+            <a href="#verticals" class="btn btn-primary" style="width:100%;justify-content:center;">
+                <span class="en-inline">Select Your Vertical</span>
+                <span class="fr-inline">Sélectionner Votre Vertical</span>
+            </a>
+            <div style="margin-top:20px;font-size:12px;color:var(--text-muted);">
+                <span class="en-inline">Enterprise API ingress + custom SLA available for Tier 1 high-volume clients. Contact for pricing.</span>
+                <span class="fr-inline">Ingress API entreprise + SLA personnalisé disponible pour clients Tier 1 à haut volume. Contactez-nous pour tarification.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                    </svg>
+                    ANCHORUM
+                </div>
+                <p class="footer-desc">
+                    <span class="en-inline">Zero-Trust document intelligence platform built on BlackStar deterministic kernel. Quebec-built. Globally trusted. Serving high-return industries where discretion is profit.</span>
+                    <span class="fr-inline">Plateforme de renseignement documentaire Zero-Trust construite sur le noyau déterministe BlackStar. Construit au Québec. De confiance mondiale. Au service des industries à haut rendement où la discrétion est profit.</span>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Tier 1 Verticals</span><span class="fr-inline">Verticaux Tier 1</span></h4>
+                <a href="/services/cannabis/">Cannabis</a>
+                <a href="/services/immobilier/">Real Estate</a>
+                <a href="/services/medical/">Medical & Dental</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Tier 2 Verticals</span><span class="fr-inline">Verticaux Tier 2</span></h4>
+                <a href="/services/transport/">Transportation</a>
+                <a href="/services/horeca/">Bars & Restaurants</a>
+                <a href="/services/auto/">Auto Body</a>
+                <a href="/services/securite/">Security</a>
+                <a href="/services/hypotheque/">Mortgage</a>
+                <a href="/services/ingenierie-et-construction/">Engineering</a>
+                <a href="/services/legal/">Legal</a>
+                <a href="/services/insurance/">Insurance</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en-inline">Company</span><span class="fr-inline">Entreprise</span></h4>
+                <a href="/about"><span class="en-inline">About</span><span class="fr-inline">À Propos</span></a>
+                <a href="/security"><span class="en-inline">Security</span><span class="fr-inline">Sécurité</span></a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy"><span class="en-inline">Privacy</span><span class="fr-inline">Confidentialité</span></a>
+                <a href="/terms"><span class="en-inline">Terms</span><span class="fr-inline">Conditions</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 ANCHORUM ZERO-TRUST. <span class="en-inline">All rights reserved.</span><span class="fr-inline">Tous droits réservés.</span></div>
+            <div style="display:flex;gap:16px;"><span>CBI-0</span><span>PLANE 2</span><span>DOC-ID: HUB-002</span></div>
+        </div>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('.lang-toggle button').forEach(btn => {
+                btn.classList.toggle('active', (lang === 'en' && btn.textContent === 'EN') || (lang === 'fr' && btn.textContent === 'FR'));
+            });
+            localStorage.setItem('anchorum-lang', lang);
+        }
+        const saved = localStorage.getItem('anchorum-lang');
+        if (saved) setLang(saved);
+    </script>
+
+</body>
+</html>

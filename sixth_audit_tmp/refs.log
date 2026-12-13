@@ -1,0 +1,50 @@
+== HOME refs: entity_timeline ==
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/tests/test_entity_timeline_widget.py
+== HOME refs: timeline_kernel ==
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/entity_timeline.py
+== HOME refs: EntityTimeline ==
+/home/kark/egregore/tests/test_entity_timeline_widget.py
+/home/kark/egregore/entity_timeline.py
+== HOME refs: ui_text ==
+/home/kark/egregore/tests/test_kernel_boundaries.py
+/home/kark/egregore/tests/test_entity_timeline.py
+/home/kark/egregore/anchorum_desktop.py
+/home/kark/egregore/entity_timeline.py
+/home/kark/egregore/factory_tab.py
+== MEDIA refs: entity_timeline ==
+== desktop entries ==
+--- /home/kark/Desktop/Egregore.desktop
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Egregore
+Comment=Launch Egregore (Blackstar + SEL-X active)
+Exec=/media/kark/EGREGORE/egregore/EgregoreLauncher.sh
+Icon=/media/kark/EGREGORE/egregore/egregore-icon.svg
+Terminal=true
+Path=/media/kark/EGREGORE/egregore
+Categories=Development;
+StartupNotify=true
+
+--- /home/kark/Desktop/anchorum.desktop
+[Desktop Entry]
+Type=Application
+Name=ANCHORUM
+Comment=Legal Dossier AI — native desktop client
+Exec=/home/kark/blackstar/scripts/start_anchorum_desktop.sh
+Icon=applications-law
+Terminal=false
+Categories=Office;
+
+== HOME git remotes ==
+remote.origin.url git@github.com:EthicalLeadership/Egregore-Deterministic-Epistemic-Global-Mesh.git
+remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
+== HOME commits ==
+80
+== MEDIA commits ==
+33
+== MEDIA biggest top-level dirs ==
+Terminated
+DONE
